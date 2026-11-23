@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./ui-icon";
 
 export default function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -26,8 +27,8 @@ export default function CopyEmailButton({ email }: { email: string }) {
   }
 
   return (
-    <button aria-live="polite" className="ghost-link copy-email-button" onClick={copyEmail} type="button">
-      {copied ? "COPIED" : "COPY EMAIL"}
+    <button aria-live="polite" className="contact-link copy-email-button" onClick={copyEmail} type="button">
+      <Icon name="copy" /> {copied ? "COPIED" : "COPY EMAIL"}
     </button>
   );
 }

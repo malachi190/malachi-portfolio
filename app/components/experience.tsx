@@ -1,3 +1,5 @@
+import Icon from "./ui-icon";
+
 const experience = [
   {
     dates: "09/2024 — 03/2026",
@@ -31,7 +33,7 @@ export default function Experience() {
       <div className="experience-list">
         {experience.map((item) => (
           <article className="experience-row" key={item.company}>
-            <p className="section-label experience-dates">{item.dates}</p>
+            <p className="section-label experience-dates"><Icon name="briefcase" />{item.dates}</p>
             <h3 className="experience-title">
               {item.company} — {item.role}
             </h3>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CopyEmailButton from "./copy-email-button";
+import Icon from "./ui-icon";
 
 const socialLinks = [
   { label: "GITHUB", href: "https://github.com/malachi190" },
@@ -22,11 +23,11 @@ export default function Contact({ email }: { email: string }) {
         </div>
         <p className="contact-availability">Available for Backend and Fullstack roles</p>
         <nav className="contact-links" aria-label="Contact and profiles">
-          <a className="ghost-link" href="/resume.pdf" target="_blank" rel="noopener">RESUME <span aria-hidden="true" className="link-arrow">→</span></a>
-          <a className="ghost-link" href="/resume.pdf" download="Malachi-Backend-Engineer.pdf">DOWNLOAD <span aria-hidden="true" className="link-arrow">↓</span></a>
+          <a className="contact-link contact-link-light" href="/resume.pdf" target="_blank" rel="noopener">RESUME <Icon name="arrow-up-right" /></a>
+          <a className="contact-link contact-link-light" href="/resume.pdf" download="Malachi-Backend-Engineer.pdf">DOWNLOAD <Icon name="download" /></a>
           {socialLinks.map((item) => (
-            <Link className="ghost-link" href={item.href} key={item.label} target="_blank" rel="noopener noreferrer">
-              {item.label} <span aria-hidden="true" className="link-arrow">→</span>
+            <Link className="contact-link contact-link-light" href={item.href} key={item.label} target="_blank" rel="noopener noreferrer">
+              {item.label} <Icon name={item.label === "GITHUB" ? "github" : "linkedin"} />
             </Link>
           ))}
         </nav>

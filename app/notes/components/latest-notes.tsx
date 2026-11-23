@@ -9,8 +9,8 @@ export default async function LatestNotes() {
   return (
     <section className="latest-notes" aria-labelledby="latest-notes-title">
       <div className="latest-notes-heading">
-        <h2 className="section-label" id="latest-notes-title">Latest Notes</h2>
-        <Link className="ghost-link" href="/notes">ALL NOTES <span aria-hidden="true" className="link-arrow">→</span></Link>
+        <h2 className="section-label section-heading" id="latest-notes-title">Latest Notes</h2>
+        <Link className="ghost-link" href="/notes">ALL NOTES <span aria-hidden="true" className="link-arrow">↗</span></Link>
       </div>
       <div className="note-list">
         {notes.map((note) => <NoteRow key={note.slug} note={note} />)}

@@ -27,8 +27,8 @@ export function DiagramBox({ x, y, width, height }: DiagramBoxProps) {
       width={width}
       height={height}
       rx={height / 2}
-      fill="var(--color-paper)"
-      stroke="var(--color-ink)"
+      fill="var(--project-soft, var(--color-paper))"
+      stroke="var(--project-accent, var(--color-ink))"
       strokeWidth="var(--size-hairline)"
     />
   );
@@ -63,7 +63,7 @@ export function DiagramArrow({ markerId, x1, y1, x2, y2 }: DiagramArrowProps) {
       y1={y1}
       x2={x2}
       y2={y2}
-      stroke="var(--color-ink)"
+      stroke="var(--project-accent, var(--color-ink))"
       strokeWidth="var(--size-hairline)"
       markerEnd={`url(#${markerId})`}
     />
@@ -84,7 +84,7 @@ export function DiagramArrowhead({ id }: { id: string }) {
       <path
         d="M0 0 L6 3 L0 6"
         fill="none"
-        stroke="var(--color-ink)"
+        stroke="var(--project-accent, var(--color-ink))"
         strokeWidth="var(--size-hairline)"
       />
     </marker>

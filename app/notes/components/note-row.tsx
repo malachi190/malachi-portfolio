@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatNoteDate, type Note } from "../note-shared";
+import Icon from "../../components/ui-icon";
 
 export default function NoteRow({ note, onDelete }: { note: Note; onDelete?: (note: Note) => void }) {
   return (
@@ -12,7 +13,7 @@ export default function NoteRow({ note, onDelete }: { note: Note; onDelete?: (no
       </div>
       <div className="note-copy">
         <div className="note-title-line">
-          <h3 className="note-title"><Link href={`/notes/${note.slug}`}>{note.title}</Link></h3>
+          <h3 className="note-title"><Link href={`/notes/${note.slug}`}>{note.title}<Icon name="arrow-up-right" /></Link></h3>
           {onDelete && <button className="ghost-link note-delete-button" onClick={() => onDelete(note)} type="button">DELETE</button>}
         </div>
         <p className="note-summary">{note.summary}</p>

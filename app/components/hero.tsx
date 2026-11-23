@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "./ui-icon";
 
 const heroLinks: { label: string; href: string; target?: string }[] = [
   { label: "VIEW WORK", href: "/#work" },
@@ -32,15 +33,15 @@ export default function Hero() {
 
       <div className="hero-content">
         <h1 className="hero-title" id="hero-title">
-          <span>Malachi/</span>
-          <span>Backend/</span>
+          <span>Malachi<span className="hero-slash">/</span></span>
+          <span>Backend<span className="hero-slash">/</span></span>
           <span>Engineer</span>
         </h1>
         <nav className="hero-links" aria-label="Explore the portfolio">
           {heroLinks.map((link) => (
-            <a className="ghost-link" href={link.href} key={link.label} target={link.target} rel={link.target ? "noopener" : undefined}>
+            <a className={`hero-action ${link.label === "VIEW WORK" ? "hero-action-primary" : link.label === "READ NOTES" ? "hero-action-soft" : "hero-action-link"}`} href={link.href} key={link.label} target={link.target} rel={link.target ? "noopener" : undefined}>
               {link.label}
-              <span aria-hidden="true" className="link-arrow">→</span>
+              <Icon name="arrow-up-right" />
             </a>
           ))}
         </nav>

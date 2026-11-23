@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import type { Note } from "../notes/note-shared";
+import Icon from "../components/ui-icon";
 
 type SaveResult = { slug: string; path: string; url: string };
 
@@ -89,7 +90,7 @@ export default function NoteEditor({ notes }: { notes: Note[] }) {
           <input autoComplete="current-password" className="write-input" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
         </label>
         {error && <p className="write-message" role="alert">{error}</p>}
-        <button className="ghost-link write-button" disabled={busy} type="submit">{busy ? "CHECKING…" : "LOG IN"}<span aria-hidden="true" className="link-arrow">→</span></button>
+        <button className="ghost-link write-button" disabled={busy} type="submit">{busy ? "CHECKING…" : "LOG IN"}<Icon name="arrow-up-right" /></button>
       </form>
     );
   }
@@ -120,10 +121,10 @@ export default function NoteEditor({ notes }: { notes: Note[] }) {
       {error && <p className="write-message" role="alert">{error}</p>}
       {saved && (
         <p className="write-message" role="status">
-          Saved to <code>{saved.path}</code>. <Link className="ghost-link" href={saved.url}>OPEN NOTE <span aria-hidden="true" className="link-arrow">→</span></Link>
+          Saved to <code>{saved.path}</code>. <Link className="ghost-link" href={saved.url}>OPEN NOTE <Icon name="arrow-up-right" /></Link>
         </p>
       )}
-      <button className="ghost-link write-button" disabled={busy} type="submit">{busy ? "SAVING…" : "SAVE NOTE"}<span aria-hidden="true" className="link-arrow">→</span></button>
+      <button className="ghost-link write-button" disabled={busy} type="submit">{busy ? "SAVING…" : "SAVE NOTE"}<Icon name="arrow-up-right" /></button>
       <section className="write-existing" aria-labelledby="write-existing-title">
         <h2 className="section-label" id="write-existing-title">Existing Notes</h2>
         {existingNotes.length ? (

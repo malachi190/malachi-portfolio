@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { formatNoteDate, formatNoteTime } from "../note-shared";
 import { getNotes, getRenderedNote } from "../notes";
 import { absoluteSiteUrl } from "../../site-url";
+import Icon from "../../components/ui-icon";
+import SiteHeader from "../../components/site-header";
+import SiteFooter from "../../components/site-footer";
 
 export const dynamicParams = true;
 
@@ -44,7 +47,8 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absoluteSiteUrl(`/notes/${slug}`))}`;
 
   return (
-    <div className="page-shell note-page-shell">
+    <div className="page-shell note-page-shell" id="top">
+      <SiteHeader />
       <article className="note-page">
         <header className="note-post-header">
           <div className="note-meta">
@@ -62,13 +66,14 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
           <ul className="note-tags" aria-label="Note tags">
             {note.tags.map((tag) => <li className="section-label" key={tag}>{tag}</li>)}
           </ul>
-          <Link className="ghost-link" href={shareUrl} target="_blank" rel="noreferrer">SHARE ON LINKEDIN <span aria-hidden="true" className="link-arrow">→</span></Link>
+          <Link className="ghost-link" href={shareUrl} target="_blank" rel="noreferrer">SHARE ON LINKEDIN <Icon name="arrow-up-right" /></Link>
           <nav className="note-pagination" aria-label="More notes">
             {olderNote ? <Link className="ghost-link" href={`/notes/${olderNote.slug}`}>← PREVIOUS: {olderNote.title}</Link> : <span />}
             {newerNote ? <Link className="ghost-link" href={`/notes/${newerNote.slug}`}>NEXT: {newerNote.title} <span aria-hidden="true" className="link-arrow">→</span></Link> : <span />}
           </nav>
         </footer>
       </article>
+      <SiteFooter />
     </div>
   );
 }

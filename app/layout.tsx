@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Montserrat } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { siteOrigin } from "./site-url";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-montserrat",
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -30,8 +36,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/logo-parchment.png",
-    apple: "/logo-parchment.png",
+    icon: "/logo-white.png",
+    apple: "/logo-white.png",
   },
 };
 
@@ -42,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${montserrat.variable} ${jetBrainsMono.variable}`}>
+      <body className={`${bricolage.variable} ${instrument.variable} ${jetBrainsMono.variable}`}>
         {children}
       </body>
     </html>
