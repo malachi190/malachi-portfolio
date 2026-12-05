@@ -1,107 +1,72 @@
-import {
-  DiagramArrow,
-  DiagramArrowhead,
-  DiagramBox,
-  DiagramLabel,
-} from "./primitives";
+import ProjectDiagramPanel from "./project-diagram-panel";
+import { DiagramArrow, DiagramArrowhead, DiagramBox, DiagramLabel } from "./primitives";
 
-const steps = [
-  ["VENDOR", "CREATES DEAL"],
-  ["PAYMENT LINK"],
-  ["BUYER PAYS", "PAYSTACK"],
-  ["WEBHOOK"],
-  ["RABBITMQ", "OUTBOX / INBOX"],
-  ["LEDGER", "FUNDS HELD"],
-  ["DELIVERY", "CONFIRMED", "AUTO-RELEASE", "OR DISPUTE"],
-  ["RELEASE TO", "VENDOR", "OR REFUND TO", "BUYER"],
+const wideNodes = [
+  { x: 20, y: 110, width: 116, height: 64, label: ["Payment link"] },
+  { x: 170, y: 110, width: 116, height: 64, label: ["Escrow hold"] },
+  { x: 320, y: 110, width: 132, height: 64, label: ["Delivery", "decision"] },
+  { x: 500, y: 52, width: 120, height: 64, label: ["Release"] },
+  { x: 500, y: 174, width: 120, height: 64, label: ["Refund"] },
 ];
 
-const wide = {
-  width: 138,
-  height: 72,
-  gap: 18,
-  left: 55,
-  top: 44,
-  centerY: 80,
-};
+const narrowNodes = [
+  { x: 24, y: 24, width: 232, height: 54, label: ["Payment link"] },
+  { x: 24, y: 104, width: 232, height: 54, label: ["Escrow hold"] },
+  { x: 24, y: 184, width: 232, height: 54, label: ["Delivery decision"] },
+  { x: 12, y: 300, width: 114, height: 60, label: ["Release"] },
+  { x: 154, y: 300, width: 114, height: 60, label: ["Refund"] },
+];
 
-const narrow = {
-  width: 272,
-  height: 94,
-  gap: 24,
-  left: 24,
-  top: 30,
-  centerX: 160,
-};
+function Diagram({ narrow }: { narrow: boolean }) {
+  const nodes = narrow ? narrowNodes : wideNodes;
+  const markerId = narrow ? "kova-narrow-arrowhead" : "kova-wide-arrowhead";
+
+  return (
+    <svg
+      className={`project-diagram-svg${narrow ? " project-diagram-narrow" : " project-diagram-wide"}`}
+      viewBox={narrow ? "0 0 280 384" : "0 0 640 280"}
+      width="100%"
+      role="img"
+      aria-label="A payment link funds an escrow hold, followed by a delivery decision that leads to release or refund."
+    >
+      <defs><DiagramArrowhead id={markerId} /></defs>
+      {nodes.map((node, index) => (
+        <g key={`${node.label[0]}-${index}`}>
+          <DiagramBox x={node.x} y={node.y} width={node.width} height={node.height} />
+          <DiagramLabel x={node.x + node.width / 2} y={node.y + node.height / 2} lines={node.label} />
+        </g>
+      ))}
+      {narrow ? (
+        <>
+          <DiagramArrow markerId={markerId} x1={140} y1={78} x2={140} y2={104} />
+          <DiagramArrow markerId={markerId} x1={140} y1={158} x2={140} y2={184} />
+          <path className="project-diagram-arrow" d="M140 238V270L69 300" markerEnd={`url(#${markerId})`} />
+          <path className="project-diagram-arrow" d="M140 238V270L211 300" markerEnd={`url(#${markerId})`} />
+        </>
+      ) : (
+        <>
+          <DiagramArrow markerId={markerId} x1={136} y1={142} x2={170} y2={142} />
+          <DiagramArrow markerId={markerId} x1={286} y1={142} x2={320} y2={142} />
+          <DiagramArrow markerId={markerId} x1={452} y1={142} x2={500} y2={84} />
+          <DiagramArrow markerId={markerId} x1={452} y1={142} x2={500} y2={206} />
+        </>
+      )}
+      <title>A payment link funds an escrow hold, followed by a delivery decision that leads to release or refund.</title>
+    </svg>
+  );
+}
 
 export default function KovaDiagram() {
   return (
-    <>
-      <svg
-        className="project-diagram-wide"
-        viewBox="0 0 1340 160"
-        width="100%"
-        role="img"
-        aria-label="Kova moves a vendor deal payment through Paystack and a ledger to release or refund."
-      >
-        <defs>
-          <DiagramArrowhead id="kova-wide-arrowhead" />
-        </defs>
-        {steps.map((lines, index) => {
-          const x = wide.left + index * (wide.width + wide.gap);
-          const centerX = x + wide.width / 2;
-
-          return (
-            <g key={lines[0]}>
-              <DiagramBox x={x} y={wide.top} width={wide.width} height={wide.height} />
-              <DiagramLabel x={centerX} y={wide.centerY} lines={lines} />
-              {index < steps.length - 1 && (
-                <DiagramArrow
-                  markerId="kova-wide-arrowhead"
-                  x1={x + wide.width}
-                  y1={wide.centerY}
-                  x2={x + wide.width + wide.gap - 4}
-                  y2={wide.centerY}
-                />
-              )}
-            </g>
-          );
-        })}
-        <title>Kova payment flow from vendor deal creation to release or refund.</title>
-      </svg>
-
-      <svg
-        className="project-diagram-narrow"
-        viewBox="0 0 320 1000"
-        width="100%"
-        role="img"
-        aria-label="Kova moves a vendor deal payment through Paystack and a ledger to release or refund."
-      >
-        <defs>
-          <DiagramArrowhead id="kova-narrow-arrowhead" />
-        </defs>
-        {steps.map((lines, index) => {
-          const y = narrow.top + index * (narrow.height + narrow.gap);
-          const centerY = y + narrow.height / 2;
-
-          return (
-            <g key={lines[0]}>
-              <DiagramBox x={narrow.left} y={y} width={narrow.width} height={narrow.height} />
-              <DiagramLabel x={narrow.centerX} y={centerY} lines={lines} />
-              {index < steps.length - 1 && (
-                <DiagramArrow
-                  markerId="kova-narrow-arrowhead"
-                  x1={narrow.centerX}
-                  y1={y + narrow.height}
-                  x2={narrow.centerX}
-                  y2={y + narrow.height + narrow.gap - 4}
-                />
-              )}
-            </g>
-          );
-        })}
-        <title>Kova payment flow from vendor deal creation to release or refund.</title>
-      </svg>
-    </>
+    <ProjectDiagramPanel
+      label="Kova payment flow diagram."
+      desktopViewBox="0 0 640 280"
+      mobileViewBox="0 0 280 384"
+      desktopPaths={["M78 142H228H386L560 84", "M78 142H228H386L560 206"]}
+      mobilePaths={["M140 51V131V211V270H69V300", "M140 51V131V211V270H211V300"]}
+    >
+      <Diagram narrow={false} />
+      <Diagram narrow />
+    </ProjectDiagramPanel>
   );
 }

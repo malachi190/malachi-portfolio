@@ -1,106 +1,69 @@
-import {
-  DiagramArrow,
-  DiagramArrowhead,
-  DiagramBox,
-  DiagramLabel,
-} from "./primitives";
+import ProjectDiagramPanel from "./project-diagram-panel";
+import { DiagramArrow, DiagramArrowhead, DiagramBox, DiagramLabel } from "./primitives";
 
-const steps = [
-  ["SOURCES", "APIS AND", "SCRAPERS"],
-  ["SCHEDULER", "BULLMQ"],
-  ["CRAWL WORKERS", "RETRIES"],
-  ["DEDUPLICATION"],
-  ["POSTGRESQL"],
-  ["JOB MATCHING", "AND CV TAILORING", "GEMINI API"],
-  ["REACT APP"],
+const wideNodes = [
+  { x: 11, y: 112, width: 88, height: 76, label: ["Job sources", "APIs +", "scrapers"] },
+  { x: 117, y: 112, width: 88, height: 76, label: ["Scheduled", "crawl"] },
+  { x: 223, y: 112, width: 88, height: 76, label: ["BullMQ", "queue"] },
+  { x: 329, y: 112, width: 88, height: 76, label: ["Parse +", "deduplicate"] },
+  { x: 435, y: 112, width: 88, height: 76, label: ["PostgreSQL", "store"] },
+  { x: 541, y: 112, width: 88, height: 76, label: ["Job match", "CV tailoring", "Gemini API"] },
 ];
 
-const wide = {
-  width: 168,
-  height: 84,
-  gap: 18,
-  left: 28,
-  top: 48,
-  centerY: 90,
-};
+const narrowNodes = [
+  { x: 24, y: 24, width: 232, height: 60, label: ["Job sources · APIs and scrapers"] },
+  { x: 24, y: 106, width: 232, height: 60, label: ["Scheduled crawl"] },
+  { x: 24, y: 188, width: 232, height: 60, label: ["BullMQ queue"] },
+  { x: 24, y: 270, width: 232, height: 60, label: ["Parse and deduplicate"] },
+  { x: 24, y: 352, width: 232, height: 60, label: ["PostgreSQL store"] },
+  { x: 24, y: 434, width: 232, height: 60, label: ["Job matching and CV tailoring"] },
+];
 
-const narrow = {
-  width: 272,
-  height: 94,
-  gap: 24,
-  left: 24,
-  top: 30,
-  centerX: 160,
-};
+function Diagram({ narrow }: { narrow: boolean }) {
+  const nodes = narrow ? narrowNodes : wideNodes;
+  const markerId = narrow ? "crawler-narrow-arrowhead" : "crawler-wide-arrowhead";
+  const centerY = narrow ? 150 : 150;
+
+  return (
+    <svg
+      className={`project-diagram-svg${narrow ? " project-diagram-narrow" : " project-diagram-wide"}`}
+      viewBox={narrow ? "0 0 280 520" : "0 0 640 300"}
+      width="100%"
+      role="img"
+      aria-label="Crawler moves job sources through scheduled crawls, a BullMQ queue, parsing and deduplication, PostgreSQL, then job matching and CV tailoring."
+    >
+      <defs><DiagramArrowhead id={markerId} /></defs>
+      {nodes.map((node, index) => (
+        <g key={`${node.label[0]}-${index}`}>
+          <DiagramBox x={node.x} y={node.y} width={node.width} height={node.height} />
+          <DiagramLabel x={node.x + node.width / 2} y={node.y + node.height / 2} lines={node.label} />
+          {index < nodes.length - 1 && (
+            <DiagramArrow
+              markerId={markerId}
+              x1={narrow ? 140 : node.x + node.width}
+              y1={narrow ? node.y + node.height : centerY}
+              x2={narrow ? 140 : nodes[index + 1].x}
+              y2={narrow ? nodes[index + 1].y : centerY}
+            />
+          )}
+        </g>
+      ))}
+      <title>Crawler flow from job sources through crawl and parsing to stored listings and CV tailoring.</title>
+    </svg>
+  );
+}
 
 export default function CrawlerDiagram() {
   return (
-    <>
-      <svg
-        className="project-diagram-wide"
-        viewBox="0 0 1340 180"
-        width="100%"
-        role="img"
-        aria-label="Crawler collects sources, schedules crawl workers, deduplicates listings, stores them in PostgreSQL, then matches jobs and tailors CVs for the React app."
-      >
-        <defs>
-          <DiagramArrowhead id="crawler-wide-arrowhead" />
-        </defs>
-        {steps.map((lines, index) => {
-          const x = wide.left + index * (wide.width + wide.gap);
-          const centerX = x + wide.width / 2;
-
-          return (
-            <g key={lines[0]}>
-              <DiagramBox x={x} y={wide.top} width={wide.width} height={wide.height} />
-              <DiagramLabel x={centerX} y={wide.centerY} lines={lines} />
-              {index < steps.length - 1 && (
-                <DiagramArrow
-                  markerId="crawler-wide-arrowhead"
-                  x1={x + wide.width}
-                  y1={wide.centerY}
-                  x2={x + wide.width + wide.gap - 4}
-                  y2={wide.centerY}
-                />
-              )}
-            </g>
-          );
-        })}
-        <title>Crawler flow from data sources through processing to the React app.</title>
-      </svg>
-
-      <svg
-        className="project-diagram-narrow"
-        viewBox="0 0 320 880"
-        width="100%"
-        role="img"
-        aria-label="Crawler collects sources, schedules crawl workers, deduplicates listings, stores them in PostgreSQL, then matches jobs and tailors CVs for the React app."
-      >
-        <defs>
-          <DiagramArrowhead id="crawler-narrow-arrowhead" />
-        </defs>
-        {steps.map((lines, index) => {
-          const y = narrow.top + index * (narrow.height + narrow.gap);
-          const centerY = y + narrow.height / 2;
-
-          return (
-            <g key={lines[0]}>
-              <DiagramBox x={narrow.left} y={y} width={narrow.width} height={narrow.height} />
-              <DiagramLabel x={narrow.centerX} y={centerY} lines={lines} />
-              {index < steps.length - 1 && (
-                <DiagramArrow
-                  markerId="crawler-narrow-arrowhead"
-                  x1={narrow.centerX}
-                  y1={y + narrow.height}
-                  x2={narrow.centerX}
-                  y2={y + narrow.height + narrow.gap - 4}
-                />
-              )}
-            </g>
-          );
-        })}
-        <title>Crawler flow from data sources through processing to the React app.</title>
-      </svg>
-    </>
+    <ProjectDiagramPanel
+      label="Crawler job collection and processing flow."
+      desktopViewBox="0 0 640 300"
+      mobileViewBox="0 0 280 520"
+      desktopPaths={["M55 150H161H267H373H479H585"]}
+      mobilePaths={["M140 54V136V218V300V382V464"]}
+    >
+      <Diagram narrow={false} />
+      <Diagram narrow />
+    </ProjectDiagramPanel>
   );
 }

@@ -86,11 +86,11 @@ export default function NoteEditor({ notes }: { notes: Note[] }) {
     return (
       <form className="write-form" onSubmit={login}>
         <label className="write-field">
-          <span className="section-label">Password</span>
+          <span className="type-label">Password</span>
           <input autoComplete="current-password" className="write-input" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
         </label>
         {error && <p className="write-message" role="alert">{error}</p>}
-        <button className="ghost-link write-button" disabled={busy} type="submit">{busy ? "CHECKING…" : "LOG IN"}<Icon name="arrow-up-right" /></button>
+        <button className="write-button" disabled={busy} type="submit">{busy ? "Checking…" : "Log in"}<Icon name="arrow-up-right" /></button>
       </form>
     );
   }
@@ -98,41 +98,41 @@ export default function NoteEditor({ notes }: { notes: Note[] }) {
   return (
     <form className="write-form" onSubmit={saveNote}>
       <label className="write-field">
-        <span className="section-label">Title</span>
+        <span className="type-label">Title</span>
         <input className="write-input" maxLength={160} onChange={(event) => setTitle(event.target.value)} required value={title} />
       </label>
       <fieldset className="write-tags">
-        <legend className="section-label">Tags</legend>
+        <legend className="type-label">Tags</legend>
         {(["learning", "building"] as const).map((tag) => (
           <label className="write-tag-option" key={tag}>
             <input checked={tags.includes(tag)} onChange={() => toggleTag(tag)} type="checkbox" value={tag} />
-            <span className="section-label">{tag}</span>
+            <span className="type-label">{tag}</span>
           </label>
         ))}
       </fieldset>
       <label className="write-field">
-        <span className="section-label">Summary</span>
+        <span className="type-label">Summary</span>
         <input className="write-input" maxLength={280} onChange={(event) => setSummary(event.target.value)} required value={summary} />
       </label>
       <label className="write-field">
-        <span className="section-label">MDX body</span>
+        <span className="type-label">MDX body</span>
         <textarea className="write-input write-textarea" onChange={(event) => setContent(event.target.value)} required value={content} />
       </label>
       {error && <p className="write-message" role="alert">{error}</p>}
       {saved && (
         <p className="write-message" role="status">
-          Saved to <code>{saved.path}</code>. <Link className="ghost-link" href={saved.url}>OPEN NOTE <Icon name="arrow-up-right" /></Link>
+          Saved to <code>{saved.path}</code>. <Link className="note-text-link" href={saved.url}>Open note <Icon name="arrow-up-right" /></Link>
         </p>
       )}
-      <button className="ghost-link write-button" disabled={busy} type="submit">{busy ? "SAVING…" : "SAVE NOTE"}<Icon name="arrow-up-right" /></button>
+      <button className="write-button" disabled={busy} type="submit">{busy ? "Saving…" : "Save note"}<Icon name="arrow-up-right" /></button>
       <section className="write-existing" aria-labelledby="write-existing-title">
-        <h2 className="section-label" id="write-existing-title">Existing Notes</h2>
+        <h2 className="type-heading-sm" id="write-existing-title">Existing notes</h2>
         {existingNotes.length ? (
           <ul className="write-existing-list">
             {existingNotes.map((note) => (
               <li className="write-existing-row" key={note.slug}>
                 <span>{note.title}</span>
-                <button className="ghost-link write-button write-delete-button" disabled={busy} onClick={() => void deleteNote(note)} type="button">DELETE</button>
+                <button className="write-button write-delete-button" disabled={busy} onClick={() => void deleteNote(note)} type="button">Delete</button>
               </li>
             ))}
           </ul>

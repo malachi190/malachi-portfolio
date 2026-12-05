@@ -1,112 +1,84 @@
-import {
-  DiagramArrow,
-  DiagramArrowhead,
-  DiagramBox,
-  DiagramLabel,
-} from "./primitives";
+import ProjectDiagramPanel from "./project-diagram-panel";
+import { DiagramArrow, DiagramArrowhead, DiagramBox, DiagramLabel } from "./primitives";
 
-const narrowSteps = [
-  ["CLIENT"],
-  ["AUTH SERVICE", "KYC: NIN AND BVN", "SERVICE TOKENS"],
-  ["EVENTS SERVICE", "SEAT BOOKING", "ROW LOCKS", "SERVICE TOKENS"],
-  ["PAYMENTS SERVICE", "BILL PROVIDERS", "SERVICE TOKENS"],
-  ["RABBITMQ", "RETRY JOB", "REFUND EVENT"],
-  ["REDIS CACHE"],
-  ["POSTGRESQL"],
+const wideNodes = [
+  { x: 12, y: 118, width: 100, height: 64, label: ["Client"] },
+  { x: 143, y: 118, width: 116, height: 64, label: ["API gateway"] },
+  { x: 293, y: 118, width: 150, height: 64, label: ["Microservices", "Auth, Events", "Payments"] },
+  { x: 500, y: 20, width: 126, height: 60, label: ["RabbitMQ", "queue / retries"] },
+  { x: 500, y: 120, width: 126, height: 60, label: ["Redis cache"] },
+  { x: 500, y: 220, width: 126, height: 60, label: ["PostgreSQL"] },
 ];
 
-const narrow = {
-  width: 272,
-  height: 94,
-  gap: 24,
-  left: 24,
-  top: 30,
-  centerX: 160,
-};
+const narrowNodes = [
+  { x: 24, y: 24, width: 232, height: 60, label: ["Client"] },
+  { x: 24, y: 104, width: 232, height: 60, label: ["API gateway"] },
+  { x: 24, y: 184, width: 232, height: 72, label: ["Microservices", "Auth, Events", "Payments"] },
+  { x: 24, y: 300, width: 232, height: 60, label: ["RabbitMQ queue"] },
+  { x: 24, y: 390, width: 232, height: 60, label: ["Redis cache"] },
+  { x: 24, y: 480, width: 232, height: 60, label: ["PostgreSQL database"] },
+];
+
+function Diagram({ narrow }: { narrow: boolean }) {
+  const nodes = narrow ? narrowNodes : wideNodes;
+  const markerId = narrow ? "easybud-narrow-arrowhead" : "easybud-wide-arrowhead";
+
+  return (
+    <svg
+      className={`project-diagram-svg${narrow ? " project-diagram-narrow" : " project-diagram-wide"}`}
+      viewBox={narrow ? "0 0 280 560" : "0 0 640 300"}
+      width="100%"
+      role="img"
+      aria-label="Easybud routes client requests through an API gateway and Auth, Events, and Payments microservices, which use RabbitMQ, Redis, and PostgreSQL."
+    >
+      <defs><DiagramArrowhead id={markerId} /></defs>
+      {nodes.map((node, index) => (
+        <g key={`${node.label[0]}-${index}`}>
+          <DiagramBox x={node.x} y={node.y} width={node.width} height={node.height} />
+          <DiagramLabel x={node.x + node.width / 2} y={node.y + node.height / 2} lines={node.label} />
+        </g>
+      ))}
+      {narrow ? (
+        <>
+          <DiagramArrow markerId={markerId} x1={140} y1={84} x2={140} y2={104} />
+          <DiagramArrow markerId={markerId} x1={140} y1={164} x2={140} y2={184} />
+          <path className="project-diagram-arrow" d="M140 256V278H12V330H24" markerEnd={`url(#${markerId})`} />
+          <path className="project-diagram-arrow" d="M140 256V278H12V420H24" markerEnd={`url(#${markerId})`} />
+          <path className="project-diagram-arrow" d="M140 256V278H12V510H24" markerEnd={`url(#${markerId})`} />
+        </>
+      ) : (
+        <>
+          <DiagramArrow markerId={markerId} x1={112} y1={150} x2={143} y2={150} />
+          <DiagramArrow markerId={markerId} x1={259} y1={150} x2={293} y2={150} />
+          <DiagramArrow markerId={markerId} x1={443} y1={150} x2={500} y2={50} />
+          <DiagramArrow markerId={markerId} x1={443} y1={150} x2={500} y2={150} />
+          <DiagramArrow markerId={markerId} x1={443} y1={150} x2={500} y2={250} />
+        </>
+      )}
+      <title>Easybud client requests pass through a gateway and microservices to messaging, cache, and database systems.</title>
+    </svg>
+  );
+}
 
 export default function EasybudDiagram() {
   return (
-    <>
-      <svg
-        className="project-diagram-wide"
-        viewBox="0 0 1340 340"
-        width="100%"
-        role="img"
-        aria-label="The client uses Easybud's Auth, Events, and Payments services, which communicate with service tokens and use RabbitMQ, Redis cache, and PostgreSQL."
-      >
-        <defs>
-          <DiagramArrowhead id="easybud-wide-arrowhead" />
-        </defs>
-
-        <DiagramLabel x={357} y={22} lines={["SERVICE TOKENS"]} />
-
-        <DiagramBox x={30} y={136} width={142} height={88} />
-        <DiagramLabel x={101} y={180} lines={["CLIENT"]} />
-
-        <DiagramBox x={260} y={38} width={194} height={86} />
-        <DiagramLabel x={357} y={81} lines={["AUTH SERVICE", "KYC: NIN AND BVN"]} />
-
-        <DiagramBox x={260} y={137} width={194} height={86} />
-        <DiagramLabel x={357} y={180} lines={["EVENTS SERVICE", "SEAT BOOKING", "ROW LOCKS"]} />
-
-        <DiagramBox x={260} y={236} width={194} height={86} />
-        <DiagramLabel x={357} y={279} lines={["PAYMENTS SERVICE", "BILL PROVIDERS"]} />
-
-        <DiagramBox x={565} y={137} width={200} height={86} />
-        <DiagramLabel x={665} y={180} lines={["RABBITMQ", "RETRY JOB", "REFUND EVENT"]} />
-
-        <DiagramBox x={1082} y={70} width={198} height={86} />
-        <DiagramLabel x={1181} y={113} lines={["REDIS CACHE"]} />
-
-        <DiagramBox x={1082} y={204} width={198} height={86} />
-        <DiagramLabel x={1181} y={247} lines={["POSTGRESQL"]} />
-
-        <DiagramArrow markerId="easybud-wide-arrowhead" x1={172} y1={180} x2={256} y2={81} />
-        <DiagramArrow markerId="easybud-wide-arrowhead" x1={172} y1={180} x2={256} y2={180} />
-        <DiagramArrow markerId="easybud-wide-arrowhead" x1={172} y1={180} x2={256} y2={279} />
-
-        <DiagramArrow markerId="easybud-wide-arrowhead" x1={454} y1={81} x2={561} y2={180} />
-        <DiagramArrow markerId="easybud-wide-arrowhead" x1={454} y1={180} x2={561} y2={180} />
-        <DiagramArrow markerId="easybud-wide-arrowhead" x1={454} y1={279} x2={561} y2={180} />
-
-        <DiagramArrow markerId="easybud-wide-arrowhead" x1={765} y1={180} x2={1078} y2={113} />
-        <DiagramArrow markerId="easybud-wide-arrowhead" x1={765} y1={180} x2={1078} y2={247} />
-
-        <title>Easybud client and microservice flow through RabbitMQ to Redis cache and PostgreSQL.</title>
-      </svg>
-
-      <svg
-        className="project-diagram-narrow"
-        viewBox="0 0 320 880"
-        width="100%"
-        role="img"
-        aria-label="The client flows through Easybud's Auth, Events, and Payments services to RabbitMQ, Redis cache, and PostgreSQL."
-      >
-        <defs>
-          <DiagramArrowhead id="easybud-narrow-arrowhead" />
-        </defs>
-        {narrowSteps.map((lines, index) => {
-          const y = narrow.top + index * (narrow.height + narrow.gap);
-          const centerY = y + narrow.height / 2;
-
-          return (
-            <g key={lines[0]}>
-              <DiagramBox x={narrow.left} y={y} width={narrow.width} height={narrow.height} />
-              <DiagramLabel x={narrow.centerX} y={centerY} lines={lines} />
-              {index < narrowSteps.length - 1 && (
-                <DiagramArrow
-                  markerId="easybud-narrow-arrowhead"
-                  x1={narrow.centerX}
-                  y1={y + narrow.height}
-                  x2={narrow.centerX}
-                  y2={y + narrow.height + narrow.gap - 4}
-                />
-              )}
-            </g>
-          );
-        })}
-        <title>Easybud client and microservice flow through RabbitMQ to Redis cache and PostgreSQL.</title>
-      </svg>
-    </>
+    <ProjectDiagramPanel
+      label="Easybud client, microservices, and data flow."
+      desktopViewBox="0 0 640 300"
+      mobileViewBox="0 0 280 560"
+      desktopPaths={[
+        "M62 150H201H368L563 50",
+        "M62 150H201H368L563 150",
+        "M62 150H201H368L563 250",
+      ]}
+      mobilePaths={[
+        "M140 54V134V220V278H12V330H24",
+        "M140 54V134V220V278H12V420H24",
+        "M140 54V134V220V278H12V510H24",
+      ]}
+    >
+      <Diagram narrow={false} />
+      <Diagram narrow />
+    </ProjectDiagramPanel>
   );
 }

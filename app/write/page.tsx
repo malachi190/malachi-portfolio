@@ -14,14 +14,21 @@ export default async function WritePage() {
   if (process.env.NODE_ENV === "production") notFound();
   const notes = await getNotes();
   return (
-    <div className="page-shell write-page" id="top">
-      <SiteHeader />
-      <header className="write-heading">
-        <p className="section-label">Local editor</p>
-        <h1 className="write-title">WRITE A NOTE</h1>
-      </header>
-      <NoteEditor notes={notes} />
+    <>
+      <div className="notes-nav-band" id="top">
+        <div className="band-inner">
+          <SiteHeader />
+        </div>
+      </div>
+      <main id="main-content" className="write-page band band-chalk">
+        <div className="band-inner">
+          <header className="write-heading">
+            <h1 className="type-heading-lg">Write a note</h1>
+          </header>
+          <NoteEditor notes={notes} />
+        </div>
+      </main>
       <SiteFooter />
-    </div>
+    </>
   );
 }

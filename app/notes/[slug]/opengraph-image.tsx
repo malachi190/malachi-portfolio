@@ -2,11 +2,10 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
-import { formatNoteDate } from "../note-shared";
 import { getNotes } from "../notes";
 
 export const runtime = "nodejs";
-export const alt = "A parchment Open Graph card for this note by Malachi.";
+export const alt = "A cobalt Open Graph card with the note title and Malachi wordmark.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,14 +13,38 @@ export async function generateStaticParams() {
   return (await getNotes()).map(({ slug }) => ({ slug }));
 }
 
+async function getDesignTokens() {
+  const css = await readFile(path.join(process.cwd(), "app", "globals.css"), "utf8");
+  const read = (name: string) => {
+    const value = css.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1]?.trim();
+    if (!value) throw new Error(`Missing design token --${name} for Notes Open Graph image.`);
+    return value;
+  };
+
+  const sizeValue = read("text-heading-lg");
+  const clamp = sizeValue.match(/^clamp\((\d+(?:\.\d+)?)px,\s*(\d+(?:\.\d+)?)vw,\s*(\d+(?:\.\d+)?)px\)$/);
+  const titleSize = clamp
+    ? Math.max(Number(clamp[1]), Math.min((Number(clamp[2]) / 100) * size.width, Number(clamp[3])))
+    : Number.parseFloat(sizeValue);
+
+  return {
+    cobalt: read("color-cobalt"),
+    white: read("color-white"),
+    padding: Number.parseFloat(read("space-8")),
+    titleSize,
+    labelSize: Number.parseFloat(read("text-label")),
+  };
+}
+
 export default async function OpenGraphImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const note = (await getNotes()).find((item) => item.slug === slug);
   if (!note) notFound();
 
-  const fontFile = await readFile(path.join(process.cwd(), "assets", "fonts", "Montserrat-Regular.woff"));
+  const fontFile = await readFile(path.join(process.cwd(), "assets", "fonts", "BricolageGrotesque-Bold.woff"));
   const fontData = fontFile.buffer.slice(fontFile.byteOffset, fontFile.byteOffset + fontFile.byteLength) as ArrayBuffer;
   const title = note.title.length > 110 ? `${note.title.slice(0, 107).trimEnd()}…` : note.title;
+  const tokens = await getDesignTokens();
 
   return new ImageResponse(
     (
@@ -31,22 +54,18 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ slu
         justifyContent: "space-between",
         width: "100%",
         height: "100%",
-        padding: 76,
-        backgroundColor: "#e5e4e0",
-        color: "#1d1d1d",
-        fontFamily: "Montserrat",
+        padding: tokens.padding,
+        backgroundColor: tokens.cobalt,
+        color: tokens.white,
+        fontFamily: "Bricolage Grotesque",
       }}>
-        <div style={{ display: "flex", fontSize: 20, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>NOTES</div>
-        <div style={{ display: "flex", maxHeight: 360, overflow: "hidden", fontSize: 64, fontWeight: 400, lineHeight: 1.1, textTransform: "uppercase" }}>{title}</div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #bfbebe", paddingTop: 20, fontSize: 20, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>
-          <span>{formatNoteDate(note.date)}</span>
-          <span>{note.tags.join(" / ")}</span>
-        </div>
+        <div style={{ display: "flex", maxHeight: 420, overflow: "hidden", fontSize: tokens.titleSize, fontWeight: 700, lineHeight: 1.05 }}>{title}</div>
+        <div style={{ display: "flex", fontSize: tokens.labelSize, fontWeight: 500 }}>Malachi / Backend Engineer</div>
       </div>
     ),
     {
       ...size,
-      fonts: [{ name: "Montserrat", data: fontData, weight: 400, style: "normal" }],
+      fonts: [{ name: "Bricolage Grotesque", data: fontData, weight: 700, style: "normal" }],
     },
   );
 }

@@ -23,12 +23,12 @@ export default function CopyEmailButton({ email }: { email: string }) {
     }
 
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    window.setTimeout(() => setCopied(false), 2000);
   }
 
   return (
-    <button aria-live="polite" className="contact-link copy-email-button" onClick={copyEmail} type="button">
-      <Icon name="copy" /> {copied ? "COPIED" : "COPY EMAIL"}
+    <button aria-live="polite" className="copy-email-button" onClick={copyEmail} type="button">
+      <Icon name="copy" /> {copied ? "Copied" : "Copy email"}
     </button>
   );
 }

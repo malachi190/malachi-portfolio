@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import { siteOrigin } from "./site-url";
 import "./globals.css";
 
@@ -9,10 +9,10 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-const instrument = Instrument_Sans({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-instrument",
+  weight: ["400", "500", "700"],
+  variable: "--font-hanken",
   display: "swap",
 });
 
@@ -21,6 +21,7 @@ const jetBrainsMono = JetBrains_Mono({
   weight: "400",
   variable: "--font-jetbrains-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -47,8 +48,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${bricolage.variable} ${instrument.variable} ${jetBrainsMono.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${hanken.variable} ${jetBrainsMono.variable}`}>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         {children}
       </body>
     </html>

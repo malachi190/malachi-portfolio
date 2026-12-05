@@ -47,33 +47,41 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absoluteSiteUrl(`/notes/${slug}`))}`;
 
   return (
-    <div className="page-shell note-page-shell" id="top">
-      <SiteHeader />
-      <article className="note-page">
-        <header className="note-post-header">
-          <div className="note-meta">
-            <time className="section-label" dateTime={note.date}>{formatNoteDate(note.date)}</time>
-            <time className="section-label note-post-time" dateTime={note.date}>{formatNoteTime(note.date)}</time>
-            <ul className="note-tags" aria-label="Note tags">
-              {note.tags.map((tag) => <li className="section-label" key={tag}>{tag}</li>)}
-            </ul>
-          </div>
-          <h1 className="note-post-title">{note.title}</h1>
-          <p className="note-summary">{note.summary}</p>
-        </header>
-        <div className="note-content"><Content /></div>
-        <footer className="note-post-footer">
-          <ul className="note-tags" aria-label="Note tags">
-            {note.tags.map((tag) => <li className="section-label" key={tag}>{tag}</li>)}
-          </ul>
-          <Link className="ghost-link" href={shareUrl} target="_blank" rel="noreferrer">SHARE ON LINKEDIN <Icon name="arrow-up-right" /></Link>
-          <nav className="note-pagination" aria-label="More notes">
-            {olderNote ? <Link className="ghost-link" href={`/notes/${olderNote.slug}`}>← PREVIOUS: {olderNote.title}</Link> : <span />}
-            {newerNote ? <Link className="ghost-link" href={`/notes/${newerNote.slug}`}>NEXT: {newerNote.title} <span aria-hidden="true" className="link-arrow">→</span></Link> : <span />}
-          </nav>
-        </footer>
-      </article>
+    <>
+      <div className="notes-nav-band" id="top">
+        <div className="band-inner">
+          <SiteHeader />
+        </div>
+      </div>
+      <main id="main-content" className="note-page-band band band-chalk">
+        <div className="band-inner">
+          <article className="note-page">
+            <header className="note-post-header">
+              <div className="note-meta">
+                <time className="type-label" dateTime={note.date}>{formatNoteDate(note.date)}</time>
+                <time className="type-label note-post-time" dateTime={note.date}>{formatNoteTime(note.date)}</time>
+                <ul className="note-tags" aria-label="Note tags">
+                  {note.tags.map((tag) => <li className="note-tag type-label" key={tag}>{tag}</li>)}
+                </ul>
+              </div>
+              <h1 className="note-post-title type-heading">{note.title}</h1>
+              <p className="note-summary type-body-sm">{note.summary}</p>
+            </header>
+            <div className="note-content"><Content /></div>
+            <footer className="note-post-footer">
+              <ul className="note-tags" aria-label="Note tags">
+                {note.tags.map((tag) => <li className="note-tag type-label" key={tag}>{tag}</li>)}
+              </ul>
+              <Link className="note-text-link" href={shareUrl} target="_blank" rel="noreferrer">Share on LinkedIn <Icon name="arrow-up-right" /></Link>
+              <nav className="note-pagination" aria-label="More notes">
+                {olderNote ? <Link className="note-text-link" href={`/notes/${olderNote.slug}`}>Previous: {olderNote.title}</Link> : <span />}
+                {newerNote ? <Link className="note-text-link" href={`/notes/${newerNote.slug}`}>Next: {newerNote.title}</Link> : <span />}
+              </nav>
+            </footer>
+          </article>
+        </div>
+      </main>
       <SiteFooter />
-    </div>
+    </>
   );
 }

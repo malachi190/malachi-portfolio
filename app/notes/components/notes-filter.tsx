@@ -56,11 +56,15 @@ export default function NotesFilter({ notes, allowDelete }: { notes: Note[]; all
       </div>
       {error && (
         <p className="note-delete-message" role="alert">
-          {error} {error.startsWith("Log in") && <Link className="ghost-link" href="/write">WRITE A NOTE <span aria-hidden="true" className="link-arrow">→</span></Link>}
+          {error} {error.startsWith("Log in") && <Link className="ghost-link" href="/write">Write a note</Link>}
         </p>
       )}
       <div className="note-list" aria-live="polite">
-        {visibleNotes.map((note) => <NoteRow key={note.slug} note={note} onDelete={allowDelete ? deleteNote : undefined} />)}
+        {visibleNotes.length > 0
+          ? visibleNotes.map((note) => <NoteRow key={note.slug} note={note} onDelete={allowDelete ? deleteNote : undefined} />)
+          : <p className="notes-empty type-body">
+              {allNotes.length === 0 ? "No notes yet. Check back soon." : `No ${active} notes yet.`}
+            </p>}
       </div>
     </>
   );

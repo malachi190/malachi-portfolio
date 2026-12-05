@@ -1,5 +1,3 @@
-import Icon from "./ui-icon";
-
 const experience = [
   {
     dates: "09/2024 — 03/2026",
@@ -26,20 +24,23 @@ const experience = [
 
 export default function Experience() {
   return (
-    <section className="experience-section" aria-labelledby="experience-title">
-      <h2 className="section-label section-heading" id="experience-title">
-        Experience
-      </h2>
-      <div className="experience-list">
-        {experience.map((item) => (
-          <article className="experience-row" key={item.company}>
-            <p className="section-label experience-dates"><Icon name="briefcase" />{item.dates}</p>
-            <h3 className="experience-title">
-              {item.company} — {item.role}
-            </h3>
-            <p className="experience-outcome">{item.outcome}</p>
-          </article>
-        ))}
+    <section className="experience-section band band-chalk" aria-labelledby="experience-title">
+      <div className="band-inner">
+        <h2 className="experience-heading type-heading-lg" id="experience-title">
+          Where I&apos;ve worked
+        </h2>
+        <div className="experience-timeline">
+          {experience.map((item, index) => (
+            <article className="experience-entry" key={item.company}>
+              <p className="experience-dates type-label">{item.dates}</p>
+              <h3 className="experience-title type-heading-sm">
+                {item.company} — {item.role}
+              </h3>
+              <p className="experience-outcome type-body">{item.outcome}</p>
+              <span className={`experience-dot${index === 0 ? " is-current" : ""}`} aria-hidden="true" />
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -26,25 +26,24 @@ export function DiagramBox({ x, y, width, height }: DiagramBoxProps) {
       y={y}
       width={width}
       height={height}
-      rx={height / 2}
-      fill="var(--project-soft, var(--color-paper))"
-      stroke="var(--project-accent, var(--color-ink))"
-      strokeWidth="var(--size-hairline)"
+      rx="var(--radius-diagram-node)"
+      fill="var(--color-cobalt)"
+      stroke="var(--color-white)"
+      strokeWidth="var(--stroke)"
     />
   );
 }
 
 export function DiagramLabel({ x, y, lines }: DiagramLabelProps) {
-  const lineHeight = 15;
+  const lineHeight = 16;
   const firstBaseline = y - ((lines.length - 1) * lineHeight) / 2 + 4;
 
   return (
     <text
-      fill="var(--color-ink)"
+      fill="var(--color-white)"
       fontFamily="var(--font-sans)"
       fontSize="var(--text-label)"
-      fontWeight="700"
-      letterSpacing="0.05em"
+      fontWeight="500"
       textAnchor="middle"
     >
       {lines.map((line, index) => (
@@ -63,8 +62,8 @@ export function DiagramArrow({ markerId, x1, y1, x2, y2 }: DiagramArrowProps) {
       y1={y1}
       x2={x2}
       y2={y2}
-      stroke="var(--project-accent, var(--color-ink))"
-      strokeWidth="var(--size-hairline)"
+      stroke="var(--color-white)"
+      strokeWidth="var(--stroke)"
       markerEnd={`url(#${markerId})`}
     />
   );
@@ -84,44 +83,9 @@ export function DiagramArrowhead({ id }: { id: string }) {
       <path
         d="M0 0 L6 3 L0 6"
         fill="none"
-        stroke="var(--project-accent, var(--color-ink))"
-        strokeWidth="var(--size-hairline)"
+        stroke="var(--color-white)"
+        strokeWidth="var(--stroke)"
       />
     </marker>
-  );
-}
-
-type DiagramComingProps = {
-  projectName: string;
-};
-
-export function DiagramComing({ projectName }: DiagramComingProps) {
-  const label = `${projectName.toUpperCase()} DIAGRAM COMING`;
-
-  return (
-    <>
-      <svg
-        className="project-diagram-wide"
-        viewBox="0 0 1340 180"
-        width="100%"
-        role="img"
-        aria-label={`${projectName} architecture diagram coming soon.`}
-      >
-        <DiagramBox x={1} y={1} width={1338} height={178} />
-        <DiagramLabel x={670} y={90} lines={["DIAGRAM COMING"]} />
-        <title>{label}</title>
-      </svg>
-      <svg
-        className="project-diagram-narrow"
-        viewBox="0 0 320 120"
-        width="100%"
-        role="img"
-        aria-label={`${projectName} architecture diagram coming soon.`}
-      >
-        <DiagramBox x={1} y={1} width={318} height={118} />
-        <DiagramLabel x={160} y={60} lines={["DIAGRAM COMING"]} />
-        <title>{label}</title>
-      </svg>
-    </>
   );
 }

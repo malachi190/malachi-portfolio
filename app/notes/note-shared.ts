@@ -10,7 +10,7 @@ export type Note = {
 
 export function formatNoteDate(date: string) {
   const [year, month, day] = date.slice(0, 10).split("-");
-  const monthName = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][Number(month) - 1];
+  const monthName = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(month) - 1];
   return `${day} ${monthName} ${year}`;
 }
 

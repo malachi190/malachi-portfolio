@@ -1,49 +1,59 @@
-# Portfolio — design.md
+# Portfolio design.md (v2: "Cobalt Systems")
 
-> Editorial, flat, monochrome. One iridescent sphere on warm parchment.
-> Based on the OFF+BRAND style (Refero), adapted for a backend engineer's portfolio.
+> A backend engineer's portfolio that looks like the thing he builds: a system you can watch run.
+> Saturated cobalt and cool chalk. Big, wide-set, friendly type. One live architecture diagram in the hero that doubles as navigation.
+> This REPLACES the old parchment / OFF+BRAND design completely. Keep the content, routes and Notes system. Discard the old visual language (parchment, ink, ash, iridescent sphere, concentric circles, all-caps headings, numbered labels).
 
 ---
 
 ## 0. Working rules for Codex (read first)
 
-This project is built in **phases**. Do not build everything at once.
+This is a **rebuild** of the visual layer, done in **phases**. Do not build everything at once.
 
 1. Work on **one phase at a time**, starting with Phase 0. Only move on when I say "go to phase N".
 2. Do only what the current phase lists. No scaffolding, placeholders or files for later phases.
-3. Keep replies short: what you changed, which files, anything I need to decide. No long explanations.
+3. Keep replies short: what you changed, which files, anything I need to decide.
 4. Don't re-read or rewrite the whole repo each time. Open only the files the phase touches.
-5. Reuse tokens and components from earlier phases. Never hardcode colors, sizes or fonts. Always use the CSS variables below.
-6. If something in this file is unclear or conflicts, ask one short question before building.
-7. At the end of each phase, stop and list what's done, so I can review before continuing.
+5. Never hardcode colors, sizes, radii or fonts. Always use the CSS variables below.
+6. Existing content and logic stays: `projects.ts`, Notes (MDX in `/content/notes/`), the `/write` dev-only editor, `/public/resume.pdf`, RSS. Restyle them, don't rewrite them unless the phase says so.
+7. Delete old design tokens and unused old components as you replace them. No dead code from the parchment design.
+8. If something here is unclear or conflicts, ask one short question before building.
+9. At the end of each phase, stop and list what's done so I can review.
 
 ---
 
 ## 1. Site structure
 
-Single-page portfolio plus a Notes section.
+Single-page portfolio plus Notes. Same routes as before.
 
 | Route | Content |
 |-------|---------|
-| `/` | Hero → Selected Work → Experience → Stack → Latest Notes → Contact |
-| `/notes` | List of all posts, filter by tag |
+| `/` | Hero → Work → Experience → Stack → Latest Notes → Contact |
+| `/notes` | All posts, filter by tag |
 | `/notes/[slug]` | Single post |
-| `/write` | Local-only note editor. Exists in development only and returns 404 in production. Not linked anywhere |
-| `/work/[slug]` (optional, later) | Case study page per project |
+| `/write` | Local-only note editor. Development only, 404 in production. Not linked anywhere, `noindex` |
+| `/work/[slug]` (optional, later) | Case study per project |
 
-Navigation: minimal top bar with ghost links: **Work, Notes, Contact**. No sticky header, no hamburger complexity on mobile (simple inline links or a minimal toggle).
+Projects in order: **Kova, Crawler, Easybud**. Build from `projects.ts`, never hardcode markup. The third slot may change.
 
-Projects shown (in order): **01 Kova**, **02 Crawler**, **03 Easybud**. A third slot may change later, so build the project list from a data file (`projects.ts`), not hardcoded markup.
+Navigation: a simple top bar, not sticky. Left: "Malachi" wordmark. Right: Work, Notes, Contact, and a pill button **Resume**. On mobile, inline links that wrap, no hamburger.
 
 ---
 
-## 2. Design principles
+## 2. Design concept and principles
 
-- Flat. No shadows, no gradients except the hero sphere, no colored fills.
-- Restraint is the whole language: parchment, ink, white, ash.
-- Cards are sharp (0px radius). Only interactive elements get a 10px radius.
-- Left-aligned body copy, always.
-- One gradient moment per page: the hero sphere. Never reuse it.
+**Concept:** the site is a drawing of a system. White line-work on a cobalt field, like an architecture diagram that came alive. Backend work is invisible to most people, so the design makes it visible.
+
+**The one memorable thing:** the hero diagram (section 5). Everything else stays quiet so it can shine.
+
+Principles:
+- Bold color blocks, not boxes. Sections are full-width bands alternating cobalt and chalk.
+- Type is the personality: large, wide-set, sentence case, tightly spaced.
+- Lines are white on cobalt, navy on chalk. Strokes are 1.5px, rounded line caps.
+- Flat. No drop shadows, no gradients, no glass blur, no texture.
+- Left-aligned, always.
+- Orange is a signal, used like a status light: small dots, moving packets, the active state. It is never a text color and never a section background.
+- Motion shows how a system behaves (a request flowing through it), and answers the visitor's actions. No fade-and-slide entrances on every section, no hover animation on every card.
 
 ---
 
@@ -53,85 +63,96 @@ Projects shown (in order): **01 Kova**, **02 Crawler**, **03 Easybud**. A third 
 
 | Token | Value | Use |
 |-------|-------|-----|
-| `--color-parchment` | `#e5e4e0` | Page canvas |
-| `--color-ink` | `#1d1d1d` | Text, strokes, borders |
-| `--color-paper` | `#ffffff` | Cards, grid cells, diagram canvases |
-| `--color-ash` | `#bfbebe` | Hairlines and dividers only. **Never text** |
-| `--color-stone` | `#cdcdc9` | Quiet secondary panel background |
-| `--gradient-sphere` | `linear-gradient(255deg, rgb(250,203,14), rgb(240,107,168) 30%, rgb(120,186,230) 65%, rgb(255,255,255))` | Hero sphere only |
+| `--color-cobalt` | `#2b3bff` | Hero, stack and contact bands, diagram panels |
+| `--color-chalk` | `#eef0ff` | Light bands (work, experience, notes) |
+| `--color-white` | `#ffffff` | Text on cobalt, cards on chalk, code blocks |
+| `--color-navy` | `#0b1236` | Text on chalk, footer band |
+| `--color-flare` | `#ff6a3d` | Signal only: dots, packets, active filter fill, focus accent. Text on flare is navy |
+| `--color-haze` | `#9aa6ff` | Secondary line-work and hairlines on cobalt. Never text |
+| `--color-mist` | `#c9cef5` | Hairlines on chalk. Never text |
+
+Contrast rules: white on cobalt and navy on chalk for all text. Links on chalk may use cobalt. Never put haze, mist or flare text on any background.
 
 ### Typography
 
-**Primary font: Montserrat** (Google Fonts, weights 400, 500, 700). It is the only text typeface.
-**Code only: JetBrains Mono** (weight 400), used inside Notes code blocks and inline code. Nowhere else.
+Two families, clearly different:
 
-Load with `next/font` (or the equivalent) and expose as variables:
+- **Display: Bricolage Grotesque** (Google Fonts, variable, weights 500 to 800, with the `wdth` axis). Headlines, project titles, post titles, the big email link.
+- **Text: Hanken Grotesk** (Google Fonts, weights 400, 500, 700). Body, labels, buttons, nav.
+- **Code only: JetBrains Mono** (400). Inside Notes code blocks and inline code. Nowhere else.
+
+Load with `next/font`, expose as variables:
 
 ```css
---font-sans: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+--font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+--font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 ```
 
-Montserrat is wider than the original reference font, so display sizes are slightly smaller and tracking is tighter.
+Headlines are **sentence case**, never all caps. Use `font-variation-settings: 'wdth' 85` on display and heading-lg for a slightly condensed, poster feel; heading and below use normal width.
 
-| Role | Desktop | Mobile (≤640px) | Weight | Line height | Tracking | Notes |
-|------|---------|-----------------|--------|-------------|----------|-------|
-| display | 88px | 44px | 400 | 0.85 | -0.01em | ALL CAPS, stacked lines, hero only |
-| heading-lg | 64px | 36px | 400 | 0.9 | -0.005em | ALL CAPS |
-| heading | 56px | 32px | 400 | 0.9 | 0 | ALL CAPS |
-| heading-sm | 40px | 28px | 400 | 1 | 0 | Project titles, post titles |
-| subheading | 28px | 22px | 400 | 1.1 | 0 | |
-| body | 18px | 17px | 400 | 1.5 | 0.005em | Left-aligned |
-| body-sm | 15px | 15px | 400 | 1.5 | 0.01em | |
-| label | 11px | 11px | 700 | 1.4 | 0.05em | ALL CAPS, section labels, tags |
+| Role | Desktop | Mobile (≤640px) | Family / weight | Line height | Tracking |
+|------|---------|-----------------|-----------------|-------------|----------|
+| display | 128px | 48px | Display 700 | 0.95 | -0.03em |
+| heading-lg | 80px | 38px | Display 700 | 0.98 | -0.025em |
+| heading | 56px | 32px | Display 600 | 1.02 | -0.02em |
+| heading-sm | 36px | 26px | Display 600 | 1.1 | -0.015em |
+| subheading | 24px | 20px | Hanken 500 | 1.3 | -0.005em |
+| body | 18px | 17px | Hanken 400 | 1.55 | 0 |
+| body-sm | 15px | 15px | Hanken 400 | 1.5 | 0.005em |
+| label | 13px | 13px | Hanken 500 | 1.4 | 0.01em, sentence case |
 
-Use `clamp()` between the mobile and desktop values rather than hard breakpoints for display, heading-lg and heading.
-
-Never set body text below 15px. The 11px size is for labels only.
+Use `clamp()` between mobile and desktop values for display, heading-lg and heading. Never set text below 13px, and never set body text below 15px. Body line length stays under 70 characters.
 
 ### Spacing and layout
 
 - Base unit: 4px
-- Scale: 5, 6, 8, 15, 19, 30, 32, 46, 76, 119 (px)
-- Page max width: 1400px, side padding 30px (desktop), 19px (mobile)
-- Section gap: 119px (desktop), 76px (mobile)
-- Card padding: 30px (desktop), 19px (mobile)
-- Element gap: 19px
+- Scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 144 (px)
+- Page max width: 1320px. Side padding: 32px desktop, 20px mobile
+- Section vertical padding: 144px desktop, 80px mobile
+- Element gap: 24px. Card padding: 32px desktop, 20px mobile
+- Bands are full-bleed; content inside is constrained to the page max width.
 
-### Radius
+### Radius (different on purpose)
 
-- Cards, images, diagrams, code blocks: `0`
-- Links, buttons, inputs: `10px`
+- Large panels (diagram panels, note cards, post images): `28px`
+- Buttons, tags, links with a hit area: `999px` (pill)
+- Inputs, code blocks, inline code: `12px`
 
 ### CSS variables
 
 ```css
 :root {
-  --color-parchment: #e5e4e0;
-  --color-ink: #1d1d1d;
-  --color-paper: #ffffff;
-  --color-ash: #bfbebe;
-  --color-stone: #cdcdc9;
-  --gradient-sphere: linear-gradient(255deg, rgb(250,203,14), rgb(240,107,168) 30%, rgb(120,186,230) 65%, rgb(255,255,255));
+  --color-cobalt: #2b3bff;
+  --color-chalk: #eef0ff;
+  --color-white: #ffffff;
+  --color-navy: #0b1236;
+  --color-flare: #ff6a3d;
+  --color-haze: #9aa6ff;
+  --color-mist: #c9cef5;
 
-  --font-sans: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-display: clamp(44px, 7vw, 88px);
-  --text-heading-lg: clamp(36px, 5vw, 64px);
+  --text-display: clamp(48px, 9vw, 128px);
+  --text-heading-lg: clamp(38px, 6vw, 80px);
   --text-heading: clamp(32px, 4.5vw, 56px);
-  --text-heading-sm: clamp(28px, 3.2vw, 40px);
-  --text-subheading: clamp(22px, 2.4vw, 28px);
+  --text-heading-sm: clamp(26px, 3vw, 36px);
+  --text-subheading: clamp(20px, 2vw, 24px);
   --text-body: 18px;
   --text-body-sm: 15px;
-  --text-label: 11px;
+  --text-label: 13px;
 
-  --space-1: 5px;  --space-2: 8px;  --space-3: 15px; --space-4: 19px;
-  --space-5: 30px; --space-6: 46px; --space-7: 76px; --space-8: 119px;
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-9: 96px; --space-10: 144px;
 
-  --radius-interactive: 10px;
-  --radius-card: 0;
-  --page-max: 1400px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+  --radius-input: 12px;
+  --page-max: 1320px;
+  --stroke: 1.5px;
 }
 ```
 
@@ -139,149 +160,215 @@ Never set body text below 15px. The 11px size is for labels only.
 
 ## 4. Components
 
-### Hero sphere
-- Circle about 50% of viewport height (min 280px on mobile), filled with `--gradient-sphere`, positioned slightly right of center and partly behind the display headline.
-- No border, no shadow.
-- **Motion (new):** very slow drift (a few px, 20s+ loop) and a gentle, damped cursor-follow on desktop. Disable both under `prefers-reduced-motion`.
-- Appears once, in the hero only.
+### Buttons and links
+- **Primary pill:** white fill on cobalt bands, navy fill on chalk bands. 16px text, weight 500, padding 12px 24px, min height 44px. Hover: fill swaps to flare with navy text.
+- **Outline pill:** 1.5px border in current text color, same size. Hover: fills with the text color, text takes the band color.
+- **Text link:** underlined, current text color. Hover: underline thickens. External links get a small inline-SVG diagonal arrow icon after the text. Do not type arrow characters into labels.
+- Link text says what happens: "View repo", "Open live site", "Read case study", "Download resume".
 
-### Display headline
-Montserrat 400, ALL CAPS, `--text-display`, stacked tightly. Ink on parchment. Suggested copy (editable): `MALACHI / BACKEND / ENGINEER`.
+### Tag
+Pill, 1.5px border in current text color, 13px weight 500, padding 4px 12px. Not clickable except in the Notes filter.
 
-### Ghost link
-15px, ink, no fill, trailing `→`, 5px vertical padding, 10px radius hit area. Hover: underline plus the arrow shifts 3px right.
+### Filter button (Notes)
+Same as tag, but clickable, min height 44px on mobile. Hover: fills with text color. Active: flare fill, navy text.
 
-### Filter / tag button
-1px ink border, 10px radius, padding 8px 19px, 11px bold caps label, tracked 0.05em. Hover: fill ink, text parchment. Active filter uses the filled state.
+### Section heading
+Each section opens with a **heading-lg or heading** in sentence case. No small label or eyebrow above it. Section copy is one short sentence at most.
 
-### Section label
-11px, bold, ALL CAPS, 0.05em tracking, ink, left-aligned, with 76px space below before content. Number project labels as `01`, `02`, `03`.
-
-### Project card
-- White surface with a faint grid-paper background (1px lines in `#e5e4e0`, about 24px grid).
-- 0 radius, no border, no shadow.
-- Contents: index label (`01`), project title (`--text-heading-sm`), one-line problem statement, stack tags (label style), ghost links (Repo, Live, Case study), and the **architecture diagram** below.
-- Hover: a 1px ink outline appears (no movement, no shadow).
-
-### Architecture diagram
-- Built by Codex as an **inline SVG React component** (one per project), not an image file.
-- Drawn on the Paper canvas: 1px ink strokes, sharp-cornered boxes, simple arrowheads, no color, no fills except white.
-- Labels: Montserrat 11px bold caps. Keep each diagram to about 5-8 nodes so it stays readable.
-- Must scale responsively (`viewBox`, `width: 100%`) and stay legible on mobile.
-- Subjects: **Kova** (payment link → escrow hold → release or refund), **Crawler** (sources → crawl → queue → parse → store), **Easybud** (gateway → microservices → queue/db). I will provide the flow details when we reach that phase.
-- Optional: one real screenshot (API docs, dashboard, terminal) as a smaller secondary image, with the same 0 radius and a 1px ash border.
-
-### Experience row
-Hairline-divided rows (1px ash). Each row: dates (label style), company and role (`--text-subheading`), one line on the biggest outcome. Rows are Easybud, Precise Platforms, Codar.
-
-### Stack grid
-2 rows × 5 columns of white cells with 1px ash hairlines between them. Each cell is one name, centered, 15px ink. Cells: TypeScript, Node.js, PHP, Laravel, Go, Python, PostgreSQL, Redis, RabbitMQ / BullMQ, Docker. On mobile: 2 columns × 5 rows.
-
-### Contact section
-- Large heading in `--text-heading-lg`, ALL CAPS (copy editable, e.g. `LET'S WORK TOGETHER`).
-- Main CTA: the email address as a large `mailto:` link in `--text-subheading`, with a ghost `COPY EMAIL` button beside it. The button copies to the clipboard and briefly changes its label to `COPIED`.
-- One line under it: "Open to backend roles", in body style.
-- Ghost links row: `RESUME →`, `GITHUB →`, `LINKEDIN →`.
-- **No contact form.** Keep it a plain email link.
-- Concentric circles sit behind this section.
-
-### Resume
-- The PDF lives in the project at `/public/resume.pdf` (do not link to Google Drive).
-- Link to `/resume.pdf`, opened in a new tab with `rel="noopener"`.
-- Also set a `download` filename of `Malachi-Backend-Engineer.pdf`, offered as a secondary "Download" action.
-- The resume link also appears in the top nav area or hero ghost links, not only in Contact.
-- The PDF must not contain a home address or other private details.
-
-### Concentric circles
-2-3 thin ash (or ink at 20%) circle outlines, 1px stroke, as background geometry behind the hero and the contact section. Never filled, never animated.
-
-### Scroll indicator
-`SCROLL ↓` in label style, fixed bottom-right with 30px inset on the hero, hidden after scrolling.
+### Status chip
+Small pill with a flare dot and the text "Open to backend roles". Appears in the hero and in Contact. The dot pulses once on page load only, then stays still.
 
 ---
 
-## 5. Notes (blog section)
+## 5. Hero (the memorable moment)
 
-Name in the UI: **Notes**. Posts are about what I'm learning and building, and are also shared on LinkedIn.
+Full-width **cobalt** band, about 100vh (min 640px). Nav sits on top in white.
 
-- **Storage and editing: local-only.** Notes are plain `.mdx` files in `/content/notes/`. I write them locally with a `/write` page that runs only in development, then commit and push. Vercel deploys and the site reads the files at build time, so Notes pages are static. **No database, no SQLite, no Keystatic, no CMS.** Vercel cannot save files from a deployed site, which is why writing happens locally.
-  - `/write` form: title, tags (multi-select: `learning`, `building`), summary, and a large textarea for the MDX body.
-  - On save, a server route writes `content/notes/<slug>.mdx` with the frontmatter filled in. The slug comes from the title (lowercase, hyphens). Refuse to overwrite an existing file and show a clear error.
-  - `date` in the frontmatter is a full ISO datetime with timezone (for example `2026-11-21T14:30:00+01:00`), stamped automatically by the editor at save time. Do not read dates from git history, because Vercel builds use shallow git history.
-  - Editing an existing note is done by opening its `.mdx` file in my editor. No edit UI is needed.
-  - **Dev-only:** the `/write` page and its save route return 404 when `NODE_ENV` is `production`. Do not link to it anywhere, and mark it `noindex`.
-  - **Password gate:** `WRITE_PASSWORD` is read from `.env.local`, which is gitignored and never committed, and is not set in Vercel. Provide a committed `.env.example` with an empty `WRITE_PASSWORD=`. The login form compares the password with `crypto.timingSafeEqual`, then sets an httpOnly, SameSite=Strict cookie that expires after 12 hours. Check the cookie on the save route too, not only on the page. Because the page only runs locally, this is a light guard.
-- Posts have frontmatter: `title`, `date` (ISO datetime), `tags`, `summary`.
-- **Ordering:** newest first by the `date` datetime, so two notes on the same day sort by time. The home page shows the 3 newest. Display the date as `21 NOV 2026` in label style (the time is used for sorting only, and may also be shown on the post page).
-- **List page:** each row has date and tags (label style), the title (`--text-heading-sm`), a one-line summary, separated by 1px ash hairlines. Filter buttons at the top for All / Learning / Building.
-- **Home page:** show the latest 3 notes only, plus a ghost link `ALL NOTES →`.
+Layout (desktop): headline left, live diagram right, overlapping slightly so they feel like one composition.
+
+```
+[Malachi]                   Work  Notes  Contact  (Resume)
+
+I build the backend
+your product
+runs on.                  [ gateway ]--[ queue ]--[ worker ]
+                                 \                   |
+(Open to backend roles)           [ cache ]------[ database ]
+[View work]  [Download resume]
+```
+
+- **Headline** (display, white, sentence case, 3 stacked lines): `I build the backend your product runs on.` Copy is editable.
+- Under it: one line of body text, e.g. "Backend engineer working in TypeScript, PHP and Go." Then the status chip, then a primary pill **View work** and an outline pill **Download resume**.
+- **The diagram:** an inline SVG React component, white 1.5px line-work on cobalt, rounded corners on node boxes (8px), 5 nodes with short labels in Hanken 13px weight 500: Gateway, Queue, Worker, Cache, Database. Haze for connecting lines, white for node outlines.
+- **Diagram is navigation:** each node is a focusable link. The nodes map to the projects (for example Queue → Crawler, Worker → Kova, Gateway → Easybud; mapping lives in `projects.ts`). Hover or focus a node: it fills white with cobalt text and a small tooltip names the project. Click: smooth-scrolls to that project card.
+- **Motion, one orchestrated moment on load:** the lines draw in (stroke-dashoffset, about 1.2s, staggered), then a single flare-colored packet travels Gateway → Queue → Worker → Database. After that the diagram is still. A visitor clicking or hovering a node sends a packet to it. Nothing else on the page moves on its own.
+- **Reduced motion:** the diagram renders fully drawn and static; node hover still works with no animation.
+- **Mobile:** headline first, diagram below it at full width (viewBox scaling), nodes remain 44px minimum tap targets.
+
+No scroll indicator, no sphere, no concentric circles.
+
+---
+
+## 6. Work
+
+Full-width **chalk** band. Heading-lg: `Selected work`. Navy text.
+
+Each project is one full-width row (not a grid of small cards), stacked with 96px between rows:
+
+```
+| Kova                              |  [ cobalt panel with     ]
+| Escrow for social commerce sellers|  [ white line diagram    ]
+| (TypeScript) (Postgres) (Redis)   |  [                       ]
+| View repo   Open live site        |  [                       ]
+```
+
+- Left column (about 40%): project title (heading), one-line problem statement (subheading), tags, text links.
+- Right column (about 60%): a **cobalt panel**, 28px radius, containing that project's architecture diagram in white line-work. Padding 32px.
+- On mobile: text first, then the panel, full width.
+- **No project numbering.** The projects are not a sequence.
+- **Diagrams:** one inline SVG React component per project, 5 to 8 nodes, labels Hanken 13px weight 500, `viewBox` + `width: 100%`, `<title>` describing the flow in one sentence. Same drawing language as the hero diagram.
+  - Kova: payment link → escrow hold → release or refund
+  - Crawler: sources → crawl → queue → parse → store
+  - Easybud: gateway → microservices → queue and database
+  - I will provide the flow details when we reach this phase.
+- **Diagram motion (answers the visitor):** on hover or focus of the panel, a flare packet runs through the flow once. Static otherwise.
+- Optional: one real screenshot (API docs, terminal, dashboard) as a smaller secondary image below the diagram, 28px radius, no border.
+
+---
+
+## 7. Experience
+
+**Chalk** band continuing from Work, separated by a 1.5px mist hairline. Heading-lg: `Where I've worked`.
+
+This content is a real timeline, so it is shown as one: a vertical 1.5px navy line on the left with a small navy dot per role (flare dot on the most recent). Each entry:
+- Dates (label style)
+- Company and role (heading-sm)
+- One line on the biggest outcome (body)
+
+Roles: Easybud, Precise Platforms, Codar. Dates and one-liners come from the resume.
+
+---
+
+## 8. Stack
+
+Full-width **cobalt** band. Heading-lg in white: `What I build with`.
+
+Instead of a flat grid of equal boxes, group the stack by the layer it plays in a system. Four columns on desktop (2 on tablet, 1 on mobile), each with a heading-sm group name and a plain list in body text, separated by 1.5px haze vertical hairlines:
+
+| Group | Items |
+|-------|-------|
+| Languages | TypeScript, PHP, Go, Python |
+| Frameworks | Node.js, Laravel |
+| Data and messaging | PostgreSQL, Redis, RabbitMQ, BullMQ |
+| Delivery | Docker |
+
+No icons, no logos, no skill bars. Items are plain text in white.
+
+---
+
+## 9. Notes (blog section)
+
+UI name: **Notes**. Posts are about what I'm learning and building, also shared on LinkedIn.
+
+### Storage and editor (unchanged logic)
+
+- **Local-only.** Notes are plain `.mdx` files in `/content/notes/`. I write them locally with a `/write` page that runs only in development, then commit and push. Vercel builds from the files, so Notes pages are static. **No database, no SQLite, no Keystatic, no CMS.**
+  - `/write` form: title, tags (multi-select: `learning`, `building`), summary, large textarea for the MDX body.
+  - On save, a server route writes `content/notes/<slug>.mdx` with frontmatter filled in. Slug from title (lowercase, hyphens). Refuse to overwrite an existing file and show a clear error.
+  - `date` is a full ISO datetime with timezone (for example `2026-11-21T14:30:00+01:00`), stamped automatically at save time. Do not read dates from git history.
+  - Editing an existing note is done in my editor. No edit UI.
+  - **Dev-only:** `/write` and its save route return 404 when `NODE_ENV` is `production`. Not linked anywhere, `noindex`.
+  - **Password gate:** `WRITE_PASSWORD` read from `.env.local` (gitignored, not set in Vercel). Commit an `.env.example` with an empty `WRITE_PASSWORD=`. Compare with `crypto.timingSafeEqual`, then set an httpOnly, SameSite=Strict cookie that expires after 12 hours. Check the cookie on the save route too.
+- Frontmatter: `title`, `date` (ISO datetime), `tags`, `summary`.
+- **Ordering:** newest first by datetime. Home page shows the 3 newest.
+- Date display: `21 Nov 2026` (label style). Time is for sorting only and may also show on the post page.
+
+### Notes styling
+
+- **Home section:** **chalk** band. Heading-lg: `Latest notes`. Three notes as white cards, 28px radius, 32px padding, no border or shadow. Each card: date and tags (label), title (heading-sm), one-line summary (body-sm). Hover: card fill changes to navy with white text. Below: text link `All notes`.
+- **List page:** chalk page. Heading-lg `Notes`. Filter buttons: All, Learning, Building. Then the same white cards in a single column, newest first.
 - **Post page:**
-  - Reading column max 680px, left-aligned on the page grid.
-  - Body: 18px, line-height 1.6 (the one place the body line height goes above 1.5).
-  - Headings in caps style at `--text-heading-sm` and below.
-  - Code blocks: `--font-mono` 14px, Paper background, 1px ash border, 0 radius, 19px padding, horizontal scroll. Inline code: stone background, 0 radius, small padding.
-  - Blockquotes: 1px ink left border, no fill.
-  - Footer: tags, `SHARE ON LINKEDIN →` ghost link, and previous / next links.
-- **Extras:** RSS feed at `/rss.xml`, per-post `<title>`, description and Open Graph tags, and a generated OG image per post (parchment background, title in Montserrat caps, no sphere) so LinkedIn previews look right.
+  - Chalk background, reading column max 680px, left-aligned on the page grid.
+  - Title in heading, date and tags above it in label style.
+  - Body 18px, line-height 1.6. Headings in Display font, sentence case, heading-sm and below.
+  - Code blocks: `--font-mono` 14px, white background, 12px radius, 19px padding, horizontal scroll, no border. Inline code: mist background, 6px radius, 2px 6px padding.
+  - Blockquotes: 3px cobalt left border, no fill, 24px left padding.
+  - Footer: tags, `Share on LinkedIn` text link, previous and next links.
+- **Extras:** RSS at `/rss.xml`, per-post `<title>`, description and Open Graph tags, generated OG image per post: cobalt background, title in Bricolage Grotesque white, small wordmark bottom-left.
 
 ---
 
-## 6. Accessibility and states
+## 10. Contact and footer
 
-- Visible focus: 2px ink outline, 3px offset, on every interactive element.
-- Ash is for lines only. Text is always ink on parchment or paper.
-- Minimum hit area 44×44px for links and buttons on mobile.
+Full-width **cobalt** band. Heading-lg in white: `Let's work together`.
+
+- The email address as a very large `mailto:` link in Display font at heading size, white, underlined, with an outline pill button **Copy email** beside it. Clicking copies to the clipboard and the label changes to `Copied` for 2 seconds.
+- Under it: the status chip "Open to backend roles".
+- Text links row: Resume (opens `/resume.pdf` in a new tab with `rel="noopener"`), GitHub, LinkedIn. Also a secondary "Download" for the resume with `download="Malachi-Backend-Engineer.pdf"`.
+- **No contact form.**
+- The resume PDF lives at `/public/resume.pdf`, not Google Drive. It must not contain a home address or private details. The resume link also appears in the top nav (pill) and hero.
+- **Footer:** navy band, white text at body-sm: wordmark, year, and links to GitHub, LinkedIn, RSS.
+
+---
+
+## 11. Accessibility and states
+
+- Visible focus: 3px **white** outline with 3px offset on cobalt and navy bands; 3px **navy** outline on chalk bands. Applies to every interactive element, including diagram nodes.
+- Text contrast follows section 3: white on cobalt, navy on chalk, white on navy.
+- Minimum hit area 44×44px for links, buttons and diagram nodes.
 - All motion respects `prefers-reduced-motion`.
-- Diagrams get an `aria-label` / `<title>` describing the flow in one sentence.
+- Diagrams get an `aria-label` and `<title>` describing the flow in one sentence. Hero diagram nodes are real links with accessible names.
 - Semantic HTML: one `h1` per page, landmarks for nav, main, footer.
+- Empty states: Notes list with no posts says "No notes yet. Check back soon."
 
 ---
 
-## 7. Do and don't
+## 12. Do and don't
 
 **Do**
-- Use parchment as the only page background.
-- Keep display text stacked, tight and in caps.
-- Use hairlines (1px ash) instead of boxes to separate content.
-- Keep the page rhythm: hero → work → experience → stack → notes → contact.
+- Alternate full-bleed cobalt and chalk bands.
+- Keep headlines large, sentence case and tightly spaced.
+- Draw every diagram in the same line-work style.
+- Let the hero diagram be the only thing that moves without being touched.
 
 **Don't**
-- Add a second text typeface, shadows, colored fills, or extra accent colors.
-- Reuse the gradient anywhere except the hero sphere.
-- Round cards, images, diagrams or code blocks.
-- Center-align body paragraphs.
-- Add stock photos, skill percentage bars, or testimonials.
+- Use all-caps headings, numbered project labels, eyebrow labels above headings, or arrows typed into link text.
+- Add shadows, gradients, glass effects, or extra accent colors.
+- Use flare as text or as a large fill.
+- Use monospace anywhere except Notes code.
+- Center-align body copy.
+- Add stock photos, skill bars, testimonials, or a contact form.
+- Fade-and-slide every section in, or add hover animations to every card.
 
 ---
 
-## 8. Build phases
+## 13. Build phases
 
 Complete one phase, then stop and wait for "go to phase N".
 
-**Phase 0: Foundation**
-Project setup, fonts (Montserrat, JetBrains Mono), CSS variables above, global styles, base layout shell with the 1400px container and page padding. Nothing visual beyond a blank parchment page and a type-scale test.
+**Phase 0: Reset and foundation**
+Remove the old parchment tokens, sphere, concentric circles and all-caps styles. Set up fonts (Bricolage Grotesque, Hanken Grotesk, JetBrains Mono), the new CSS variables, global styles, the band layout (full-bleed band + 1320px container), and a type-scale test page showing every role on both cobalt and chalk.
 
 **Phase 1: Nav + Hero**
-Top bar, display headline, gradient sphere (with motion), concentric circles, scroll indicator, ghost links. Fully responsive.
+Top bar, headline, status chip, buttons, the hero SVG diagram with its load animation and node navigation. Fully responsive.
 
-**Phase 2: Selected Work**
-`projects.ts` data file, project card component, grid-paper background, tag and link styles, and the SVG diagram component pattern with **one** diagram first (Kova) to confirm the style. Then add the Crawler and Easybud diagrams once the style is approved.
+**Phase 2: Work**
+`projects.ts` (add the node mapping for the hero), project row component, cobalt diagram panel, tag and link styles. Build the **Kova** diagram first to confirm the style, then Crawler and Easybud once approved.
 
 **Phase 3: Experience + Stack**
-Experience rows and the 2×5 stack grid.
+Timeline and the grouped stack columns.
 
 **Phase 4a: Notes (reading side)**
-MDX setup reading from `content/notes/`, one sample note for testing (with a full ISO datetime in `date`), list page with tag filter, post page, code block styling, home-page latest-3 section, newest first by datetime. No editor yet.
+MDX setup reading from `content/notes/`, one sample note (full ISO datetime), list page with filter, post page, code styling, home-page latest 3, newest first by datetime. No editor yet.
 
 **Phase 4b: Local note editor**
-The `/write` page, save route, password gate and dev-only guard per section 5. Test end to end locally: log in, write a note, and see it appear on `/notes` and on the home page. Confirm `/write` returns 404 in a production build.
+`/write`, save route, password gate, dev-only guard per section 9. Test end to end locally and confirm `/write` returns 404 in a production build.
 
 **Phase 4c: Notes extras**
-RSS feed, per-post SEO and Open Graph tags, generated OG image per post, LinkedIn share link, previous / next links.
+RSS, per-post SEO and Open Graph, generated OG image, LinkedIn share link, previous and next links.
 
 **Phase 5: Contact + Footer**
-Contact section per the spec in section 4 (Contact section), resume link to the local PDF, social links, concentric circles, footer. No contact form.
+Per section 10.
 
 **Phase 6: Polish**
-Responsive pass on every section, accessibility pass, motion and reduced-motion check, performance (fonts, images, Lighthouse), metadata, favicon, deploy.
-
+Responsive pass on every band, accessibility pass, reduced-motion check, performance (fonts, images, Lighthouse), metadata, favicon, deploy.
