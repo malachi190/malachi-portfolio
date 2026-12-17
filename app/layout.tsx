@@ -1,44 +1,39 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { siteOrigin } from "./site-url";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+// Variable Archivo: width (62–125) is the main typographic device.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-hanken",
-  display: "swap",
-});
-
+// Only used inside diagrams, for real code identifiers.
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
   display: "swap",
-  preload: false,
 });
+
+const title = "Malachi Okpleya, backend engineer";
+const description =
+  "Backend engineer working in Java and Spring Boot: APIs, services and data models, with React and Next.js on the product side.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: "Malachi — Backend Engineer",
-  description: "Portfolio of Malachi, a backend engineer.",
+  title,
+  description,
   openGraph: {
-    title: "Malachi — Backend Engineer",
-    description: "Portfolio of Malachi, a backend engineer.",
+    title,
+    description,
     url: "/",
-    siteName: "Malachi — Backend Engineer",
+    siteName: "Malachi Okpleya",
     locale: "en_US",
     type: "website",
-  },
-  icons: {
-    icon: "/logo-white.png",
-    apple: "/logo-white.png",
   },
 };
 
@@ -48,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${hanken.variable} ${jetBrainsMono.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${jetBrainsMono.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         {children}

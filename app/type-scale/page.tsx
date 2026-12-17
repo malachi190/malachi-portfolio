@@ -2,51 +2,31 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Type Scale Test — Malachi",
+  title: "Type scale test",
   robots: { index: false, follow: false },
 };
 
 const typeRoles = [
-  { label: "Display · 128 / 48 · Bricolage 700", className: "type-display", sample: "I build the backend your product runs on." },
-  { label: "Heading large · 80 / 38 · Bricolage 700", className: "type-heading-lg", sample: "Selected work" },
-  { label: "Heading · 56 / 32 · Bricolage 600", className: "type-heading", sample: "Systems that move work forward" },
-  { label: "Heading small · 36 / 26 · Bricolage 600", className: "type-heading-sm", sample: "Designed for reliable delivery" },
-  { label: "Subheading · 24 / 20 · Hanken 500", className: "type-subheading", sample: "Backend engineer working in TypeScript, PHP and Go." },
-  { label: "Body · 18 / 17 · Hanken 400", className: "type-body", sample: "I build services that process payments, collect data, and connect products. Clear systems keep the important work moving." },
-  { label: "Body small · 15 · Hanken 400", className: "type-body-sm", sample: "Short supporting copy uses this role. The line length stays readable without fading into the background." },
-  { label: "Label · 13 · Hanken 500", className: "type-label", sample: "Open to backend roles" },
+  { label: "Display: Archivo 800, wdth 125", className: "type-display", sample: "I build the backend your product runs on." },
+  { label: "Heading: Archivo 750, wdth 115", className: "type-heading-lg", sample: "Work" },
+  { label: "Subheading: Archivo 750, wdth 112", className: "type-heading-sm", sample: "Marketplace with escrow built in" },
+  { label: "Body: Archivo 400, wdth 100", className: "type-body", sample: "Buyers pay into escrow, sellers ship, and money moves only when the buyer confirms or a timer runs out." },
+  { label: "Small: Archivo 600", className: "type-label", sample: "Open to backend roles" },
 ];
-
-function TypeSamples() {
-  return (
-    <div className="type-samples">
-      {typeRoles.map((role) => (
-        <div className="type-sample" key={role.label}>
-          <p className="type-sample-name">{role.label}</p>
-          <p className={role.className}>{role.sample}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export default function TypeScalePage() {
   if (process.env.NODE_ENV === "production") notFound();
 
   return (
-    <main id="main-content">
-      <section className="band band-cobalt">
-        <div className="band-inner">
-          <h1 className="type-test-title">Type scale test · Cobalt</h1>
-          <TypeSamples />
-        </div>
-      </section>
-      <section className="band band-chalk">
-        <div className="band-inner">
-          <h2 className="type-test-title">Type scale test · Chalk</h2>
-          <TypeSamples />
-        </div>
-      </section>
+    <main id="main-content" className="shell">
+      <div className="type-samples">
+        {typeRoles.map((role) => (
+          <div key={role.label}>
+            <p className="type-sample-name">{role.label}</p>
+            <p className={role.className}>{role.sample}</p>
+          </div>
+        ))}
+      </div>
     </main>
   );
 }

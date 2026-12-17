@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getNotes } from "../notes";
 
 export const runtime = "nodejs";
-export const alt = "A cobalt Open Graph card with the note title and Malachi wordmark.";
+export const alt = "An orange Open Graph card with the note title and the Malachi Okpleya wordmark.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,18 +21,18 @@ async function getDesignTokens() {
     return value;
   };
 
-  const sizeValue = read("text-heading-lg");
+  const sizeValue = read("text-heading");
   const clamp = sizeValue.match(/^clamp\((\d+(?:\.\d+)?)px,\s*(\d+(?:\.\d+)?)vw,\s*(\d+(?:\.\d+)?)px\)$/);
   const titleSize = clamp
     ? Math.max(Number(clamp[1]), Math.min((Number(clamp[2]) / 100) * size.width, Number(clamp[3])))
     : Number.parseFloat(sizeValue);
 
   return {
-    cobalt: read("color-cobalt"),
-    white: read("color-white"),
-    padding: Number.parseFloat(read("space-8")),
+    signal: read("signal"),
+    ink: read("ink"),
+    padding: 72,
     titleSize,
-    labelSize: Number.parseFloat(read("text-label")),
+    labelSize: Number.parseFloat(read("text-small")) * 1.6,
   };
 }
 
@@ -55,12 +55,12 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ slu
         width: "100%",
         height: "100%",
         padding: tokens.padding,
-        backgroundColor: tokens.cobalt,
-        color: tokens.white,
+        backgroundColor: tokens.signal,
+        color: tokens.ink,
         fontFamily: "Bricolage Grotesque",
       }}>
         <div style={{ display: "flex", maxHeight: 420, overflow: "hidden", fontSize: tokens.titleSize, fontWeight: 700, lineHeight: 1.05 }}>{title}</div>
-        <div style={{ display: "flex", fontSize: tokens.labelSize, fontWeight: 500 }}>Malachi / Backend Engineer</div>
+        <div style={{ display: "flex", fontSize: tokens.labelSize, fontWeight: 500 }}>Malachi Okpleya, backend engineer</div>
       </div>
     ),
     {

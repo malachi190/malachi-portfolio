@@ -1,86 +1,96 @@
-export type ProjectLink = {
-  label: string;
-  href: string;
+import { crawlerArchitecture } from "./components/diagrams/specs/crawler";
+import { easybudArchitecture } from "./components/diagrams/specs/easybud";
+import { kovaArchitecture, kovaOrderStates } from "./components/diagrams/specs/kova";
+import type { SystemSpec } from "./components/diagrams/types";
+
+export type ProjectLink = { label: string; href: string; icon: "github" | "arrow-up-right" };
+
+export type ProjectFact = { title: string; detail: string };
+
+/** A product screenshot. Leave `src` empty until the image exists: a placeholder shows in development only. */
+export type ProductShot = {
+  src?: string;
+  alt: string;
+  /** What to capture, shown on the development placeholder. */
+  brief: string;
+  /** "desktop" is 16:10, "phone" is 9:19.5. */
+  frame: "desktop" | "phone";
 };
 
 export type Project = {
   slug: string;
-  title: string;
-  status?: string;
-  tagline: string;
-  description?: string;
-  highlights?: string[];
+  name: string;
+  kind: string;
+  status: string;
+  summary: string;
+  facts: ProjectFact[];
   stack: string[];
-  links?: ProjectLink[];
-  diagramId: "kova" | "crawler" | "orvel-engine" | "easybud";
+  links: ProjectLink[];
+  systems: { heading: string; spec: SystemSpec }[];
+  shots: ProductShot[];
 };
-
-export const heroNodeProjects = {
-  gateway: "easybud",
-  queue: "crawler",
-  worker: "kova",
-  cache: "kova",
-  database: "easybud",
-} as const;
 
 export const projects: Project[] = [
   {
-    slug: "easybud",
-    title: "Easybud",
-    status: "Available on the App Store",
-    tagline: "Fintech platform rebuilt as microservices.",
-    description:
-      "Easybud is a fintech platform for bill payments and event booking. I worked on its rebuild from a modular architecture to microservices, owning the Auth service and building the Events service and the bill payment logic in the Payments service.",
-    highlights: [
-      "KYC verification with NIN and BVN providers in the Auth service",
-      "Seat booking with database transactions and row locks, so two users cannot buy the same seat",
-      "Async transactions on RabbitMQ with retries and automatic refund events",
-      "Data plans endpoint cut from nearly a minute to 3 to 5 seconds with Redis caching",
+    slug: "kova",
+    name: "Kova",
+    kind: "Marketplace with escrow built in",
+    status: "In development",
+    summary:
+      "Buyers pay into escrow, sellers ship, and money moves only when the buyer confirms or a timer runs out. Every transaction stays inside the app.",
+    facts: [
+      { title: "Double-entry ledger", detail: "Append-only, in kobo, balanced by a Postgres trigger." },
+      { title: "Transactional outbox", detail: "Events commit with the write that caused them." },
+      { title: "Idempotent by design", detail: "Webhooks, consumers, transfers and refunds." },
     ],
-    stack: ["PHP (Laravel)", "Node.js", "TypeScript", "PostgreSQL", "Redis", "RabbitMQ", "AWS S3"],
-    links: [{ label: "View on App Store", href: "https://apps.apple.com/ng/app/myeasybud/id6747009820" }],
-    diagramId: "easybud",
+    stack: ["Java 25", "Spring Boot 4", "Spring Modulith", "PostgreSQL", "RabbitMQ", "Redis", "Paystack", "Next.js"],
+    links: [{ label: "Source", href: "https://github.com/malachi190/Kova_V2", icon: "github" }],
+    systems: [
+      { heading: "Architecture", spec: kovaArchitecture },
+      { heading: "Order lifecycle", spec: kovaOrderStates },
+    ],
+    shots: [
+      { alt: "A Kova listing from a verified seller, with the amount held in escrow.", brief: "Kova listing page with the “held in escrow” badge (desktop, 1600×1000)", frame: "desktop" },
+      { alt: "A Kova seller wallet showing pending, available and processing balances.", brief: "Seller wallet: Pending, Available, Processing (desktop, 1600×1000)", frame: "desktop" },
+    ],
   },
   {
-    slug: "kova",
-    title: "Kova",
-    status: "In development",
-    tagline: "Escrow for Instagram and WhatsApp sellers.",
-    description:
-      "Kova protects buyers and vendors in social commerce. A vendor creates a deal and shares a payment link in the DM, the buyer pays through Paystack, and the money is held until the buyer confirms delivery or a timer ends.",
-    highlights: [
-      "Funds held in a ledger, released on buyer confirmation or auto-release",
-      "Disputes freeze funds and resolve as a full release or full refund",
-      "Async payments on RabbitMQ with outbox/inbox patterns and idempotent handling",
+    slug: "easybud",
+    name: "Easybud",
+    kind: "Fintech app for bills and events",
+    status: "Live on the App Store",
+    summary:
+      "I worked on the rebuild from a modular architecture to microservices. I owned Auth and built bill payments and event booking.",
+    facts: [
+      { title: "About a minute to 3–5 s", detail: "Data plans served from Redis, refreshed in the background." },
+      { title: "Retry, then refund", detail: "Failed payments retry on a schedule, then refund themselves." },
+      { title: "No double bookings", detail: "Seat rows locked inside a transaction." },
     ],
-    stack: ["NestJS", "TypeScript", "PostgreSQL", "RabbitMQ", "Redis", "Paystack"],
-    links: [{ label: "View repo", href: "https://github.com/malachi190/kova" }],
-    diagramId: "kova",
+    stack: ["Node.js", "Laravel", "PostgreSQL", "RabbitMQ", "Redis", "WebSockets", "AWS S3"],
+    links: [{ label: "App Store", href: "https://apps.apple.com/ng/app/myeasybud/id6747009820", icon: "arrow-up-right" }],
+    systems: [{ heading: "Architecture", spec: easybudArchitecture }],
+    shots: [
+      { alt: "Easybud bill payment screen.", brief: "Easybud bill payment screen (App Store screenshot, 1290×2796)", frame: "phone" },
+      { alt: "Easybud event seat selection.", brief: "Easybud event booking or seat picker (App Store screenshot)", frame: "phone" },
+    ],
   },
   {
     slug: "crawler",
-    title: "Crawler",
+    name: "Crawler",
+    kind: "Job search with AI-tailored CVs",
     status: "Built",
-    tagline: "Job aggregation with AI-tailored CVs.",
-    description:
-      "Crawler collects job listings from APIs and scrapers into one searchable place. Scheduled crawls, retries and deduplication keep the data clean, and the Gemini API tailors a CV to each job based on the user's profile.",
-    highlights: [
-      "Scheduled crawls with retries and deduplication",
-      "Profile-based job matching",
-      "AI CV tailoring with the Gemini API, with JWT authentication",
+    summary:
+      "Pulls jobs from APIs and job boards into one feed, matches them to your profile, and tailors your CV to the role you pick.",
+    facts: [
+      { title: "Scheduled crawls", detail: "Retries with backoff, deduped before saving." },
+      { title: "Profile matching", detail: "Jobs ranked against what you have done." },
+      { title: "Full stack", detail: "NestJS API and the React app on top." },
     ],
-    stack: ["NestJS", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "React"],
-    links: [
-      { label: "View repo", href: "https://github.com/malachi190/job-aggregator-backend" },
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "React", "Gemini API"],
+    links: [{ label: "Source", href: "https://github.com/malachi190/job-aggregator-backend", icon: "github" }],
+    systems: [{ heading: "Architecture", spec: crawlerArchitecture }],
+    shots: [
+      { alt: "Crawler job matches for a signed-in user.", brief: "Crawler matched jobs list (desktop, 1600×1000)", frame: "desktop" },
     ],
-    diagramId: "crawler",
-  },
-  {
-    slug: "orvel-engine",
-    title: "Orvel Engine",
-    tagline: "A local tool that finds local businesses, audits their websites, and sends human-approved outreach emails.",
-    stack: ["TypeScript", "PostgreSQL", "Redis", "BullMQ", "Prisma", "Playwright"],
-    links: [{ label: "View repo", href: "https://github.com/malachi190/orvel-engine" }],
-    diagramId: "orvel-engine",
   },
 ];

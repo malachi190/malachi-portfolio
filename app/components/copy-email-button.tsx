@@ -27,8 +27,9 @@ export default function CopyEmailButton({ email }: { email: string }) {
   }
 
   return (
-    <button aria-live="polite" className="copy-email-button" onClick={copyEmail} type="button">
-      <Icon name="copy" /> {copied ? "Copied" : "Copy email"}
+    <button className="copy-button" data-copied={copied || undefined} onClick={copyEmail} type="button">
+      <Icon name={copied ? "check" : "copy"} />
+      <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
     </button>
   );
 }

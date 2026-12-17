@@ -1,46 +1,42 @@
-const experience = [
+const roles = [
   {
-    dates: "09/2024 — 03/2026",
+    years: "2024 to 2026",
     company: "Easybud",
-    role: "Backend Engineer",
-    outcome:
-      "Data plans endpoint cut from nearly a minute to 3 to 5 seconds with Redis caching.",
+    role: "Backend engineer",
+    line: "Worked on the move to microservices. Owned Auth and KYC; built bill payments, automatic refunds and seat booking.",
   },
   {
-    dates: "03/2023 — 03/2024",
+    years: "2023 to 2024",
     company: "Precise Platforms",
-    role: "Full Stack Developer",
-    outcome:
-      "Built a news tracking feature for managed clients and their portfolios, with reports downloadable as CSV.",
+    role: "Full stack developer",
+    line: "React and TypeScript features for TrendTeon, and CRM news tracking with CSV reports.",
   },
   {
-    dates: "2022 — 2023",
+    years: "2022 to 2023",
     company: "Codar",
-    role: "Frontend Developer and Tutor",
-    outcome:
-      "Taught frontend development (HTML, CSS, JavaScript) to classes of 10 or more students.",
+    role: "Frontend developer and tutor",
+    line: "Built in-house frontends and taught HTML, CSS and JavaScript to classes of ten or more.",
   },
 ];
 
 export default function Experience() {
   return (
-    <section className="experience-section band band-chalk" aria-labelledby="experience-title">
-      <div className="band-inner">
-        <h2 className="experience-heading type-heading-lg" id="experience-title">
-          Where I&apos;ve worked
-        </h2>
-        <div className="experience-timeline">
-          {experience.map((item, index) => (
-            <article className="experience-entry" key={item.company}>
-              <p className="experience-dates type-label">{item.dates}</p>
-              <h3 className="experience-title type-heading-sm">
-                {item.company} — {item.role}
+    <section className="section experience" id="experience" aria-labelledby="experience-title">
+      <div className="shell">
+        <h2 className="section-title" id="experience-title">Experience</h2>
+        <ol className="roles">
+          {roles.map((item) => (
+            <li className="role" key={item.company}>
+              <p className="role-years">{item.years}</p>
+              <h3 className="role-title">
+                {item.company}
+                <span>{item.role}</span>
               </h3>
-              <p className="experience-outcome type-body">{item.outcome}</p>
-              <span className={`experience-dot${index === 0 ? " is-current" : ""}`} aria-hidden="true" />
-            </article>
+              <p className="role-line">{item.line}</p>
+            </li>
           ))}
-        </div>
+        </ol>
+        <p className="education">B.Sc. Computer Science, National Open University of Nigeria. Expected 2027.</p>
       </div>
     </section>
   );

@@ -1,4 +1,16 @@
-export type IconName = "arrow-up-right" | "arrow-down" | "copy" | "download" | "github" | "linkedin" | "briefcase";
+export type IconName =
+  | "arrow-up-right"
+  | "arrow-down"
+  | "copy"
+  | "check"
+  | "download"
+  | "github"
+  | "linkedin"
+  | "briefcase"
+  | "play"
+  | "pause"
+  | "replay"
+  | "notes";
 
 export default function Icon({ name }: { name: IconName }) {
   const common = {
@@ -23,6 +35,26 @@ export default function Icon({ name }: { name: IconName }) {
 
   if (name === "copy") {
     return <svg {...common}><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></svg>;
+  }
+
+  if (name === "check") {
+    return <svg {...common}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
+  }
+
+  if (name === "play") {
+    return <svg {...common} fill="currentColor" stroke="none"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" /></svg>;
+  }
+
+  if (name === "pause") {
+    return <svg {...common} fill="currentColor" stroke="none"><rect x="6.5" y="5" width="4" height="14" rx="1" /><rect x="13.5" y="5" width="4" height="14" rx="1" /></svg>;
+  }
+
+  if (name === "replay") {
+    return <svg {...common}><path d="M4 12a8 8 0 1 0 2.35-5.66M4 4.5v4h4" /></svg>;
+  }
+
+  if (name === "notes") {
+    return <svg {...common}><path d="M6 3h9l4 4v14H6zM14 3v5h5M9.5 12.5h6M9.5 16.5h6" /></svg>;
   }
 
   if (name === "download") {

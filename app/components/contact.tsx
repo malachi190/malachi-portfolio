@@ -1,33 +1,29 @@
-import Link from "next/link";
 import CopyEmailButton from "./copy-email-button";
 import Icon from "./ui-icon";
 
-const socialLinks = [
-  { label: "GitHub", href: "https://github.com/malachi190" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/malachi-okpleya" },
+const links = [
+  { label: "GitHub", href: "https://github.com/malachi190", icon: "github" as const },
+  { label: "LinkedIn", href: "https://linkedin.com/in/malachi-okpleya", icon: "linkedin" as const },
 ];
 
 export default function Contact({ email }: { email: string }) {
   return (
-    <section className="contact-section band band-cobalt" id="contact" aria-labelledby="contact-title">
-      <div className="band-inner contact-content">
-        <h2 className="contact-title type-heading-lg" id="contact-title">Let&apos;s work together</h2>
+    <section className="contact" id="contact" aria-labelledby="contact-title">
+      <div className="shell">
+        <h2 className="contact-title" id="contact-title">Hiring a backend engineer?</h2>
         <div className="contact-email-row">
           <a className="contact-email" href={`mailto:${email}`}>{email}</a>
           <CopyEmailButton email={email} />
         </div>
-        <p className="contact-availability">
-          <span className="contact-status-dot" aria-hidden="true" />
-          Available for Backend and Fullstack roles
-        </p>
-        <nav className="contact-links" aria-label="Contact and profiles">
-          <a className="contact-text-link" href="/resume.pdf" target="_blank" rel="noopener">Resume <Icon name="arrow-up-right" /></a>
-          <a className="contact-text-link" href="/resume.pdf" download="Malachi-Backend-Engineer.pdf">Download <Icon name="download" /></a>
-          {socialLinks.map((item) => (
-            <Link className="contact-text-link" href={item.href} key={item.label} target="_blank" rel="noopener noreferrer">
-              {item.label} <Icon name={item.label === "GitHub" ? "github" : "linkedin"} />
-            </Link>
+        <nav className="contact-links" aria-label="Profiles and resume">
+          {links.map((link) => (
+            <a className="text-link" href={link.href} key={link.label} target="_blank" rel="noopener noreferrer">
+              <Icon name={link.icon} /> {link.label}
+            </a>
           ))}
+          <a className="text-link" href="/resume.pdf" download="Malachi-Okpleya-Resume.pdf">
+            <Icon name="download" /> Resume (PDF)
+          </a>
         </nav>
       </div>
     </section>

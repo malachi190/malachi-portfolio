@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const url = absoluteSiteUrl(`/notes/${slug}`);
   return {
-    title: `${note.title} — Malachi`,
+    title: `${note.title}, Malachi Okpleya`,
     description: note.summary,
     alternates: { canonical: url },
     openGraph: {

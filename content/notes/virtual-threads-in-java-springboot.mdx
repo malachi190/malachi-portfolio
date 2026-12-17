@@ -1,0 +1,103 @@
+---
+title: "Virtual Threads in Java & Springboot"
+date: "2026-12-17T14:22:41.751Z"
+tags:
+  - learning
+summary: "This note covers the concept of virtual threads and how they work within the Java platform."
+---
+
+## Definition
+- Virtual threads are lightweight threads that greatly minimize or reduce the effort required to create, operate and manage high-performance systems that are concurrent.
+
+## Types of threads
+- Platform Threads 
+- Virtual Threads
+
+## Platform Threads
+- Operating System (OS) threads are implemented with a platform thread acting as a thin layer around them. For example, Java code is executed by a platform thread on its parent OS thread, and the platform thread captures the OS thread for the length of its lifetime. As a result, the number of OS threads and platform threads must be equal.
+
+## Virtual Threads
+- A virtual thread is an instance of java.lang.Thread, independent of any OS thread, it is used to run programs. The Java runtime would suspend a virtual thread until it resumes when the code calls a blocked I/O operation. Virtual threads have a limited call stack and can only execute one HTTP client call or one JDBC query at a time. They are suitable for delayed operations but not for intensive, extended CPU tasks.
+
+## Code example
+```java
+   Thread vt = Thread.ofVirtual().start(() -> {
+    // code to be executed by the virtual thread
+});
+```
+## How to create s virtual thread
+- Creating platform and virtual threads is possible using the Thread and Thread.Builder API's. The methods required to build an ExecutorService that launches a new virtual thread for each operation are also defined in the java.util.concurrentExecutors class.
+
+## Code example
+- The following code starts and opens a virtual thread called "StartThread", prints a message while its executing and then and then uses t.join() to wait for the thread to finish.
+
+```java
+   // Java program to demonstrate exchange
+   // Data between threads using scoped values
+   import java.util.*;
+
+   // Driver Class
+   public class VirtualThreadPractice {
+     public static void main(String[] args){
+       try{
+        // Initialization of Thread
+        Thread.Builder builder = Thread.ofVirtual().name("Greeting Thread");
+        
+        Runnable task = () -> {
+         System.out.println("Running thread");
+        };
+
+        Thread t = builder.start(task);
+
+        System.out.println("Thread t name:" + t.getName());
+
+        // Add a delay to allow the virtual thread to run
+        // Sleep for 1 second
+        Thread.sleep(1000);
+        
+        // Wait for the thread to complete
+        t.join();
+       } catch(InterruptedException e){
+          e.printStackTrace();
+        }
+     }
+   }
+```
+## Explanation of the above code
+- We establish a virtual thread using Thread.ofVirtual().name("Greeting Thread")
+- We start the thread with a basic Runnable job that prints "Running thread"
+- We use t.getName() to print the name of the thread after it has been started.
+- We use t.join() to wait for the thread to finish.
+- We intercept any exception that may be generated while the thread is running by using the InterruptedException exception class.
+
+## Thread Pinning
+- This happens when the JVM cannot unmount the virtual thread, forcing the carrier to stay occupied. This makes the carrier thread behave like a heavyweight platform thread.
+ ### Consequences
+  - Loss of virtual thread scalability
+  - Latency spikes
+  - Carrier pool exhaustion 
+  - Deadlocks at the carrier level.
+
+## Structured Concurrency
+- Structured concurrency organizes tasks so they behave like structured code blocks.
+ ### Steps
+  - A parent task opens a scope
+  - Subtasks are forked into that scope
+  - The parent `joins` them as a group.
+  - When the scope closes, all subtasks are guaranteed to have finished or been cancelled.
+  - This prevents orphaned threads, improves observability, and makes failures propagate predictably.
+  ### Basic example
+  ```java
+  String summary;
+  try (var scope = StructuredTaskScope.open()) {
+    var profile = scope.fork(() -> loadProfile(7));
+    var orders  = scope.fork(() -> countOrders(7));
+    scope.join(); // waits for both, throws if one fails
+    summary = profile.get() + " has " + orders.get() + " orders";
+  }
+  ```
+ ## Blocking vs Reactive 
+- Pure Reactive: In Java, pure reactive programming revolves around the principle of non-blocking I/O, Event-Driven architecture and efficient resource utilization. It leverages libraries such as `Reactive Streams` and `Project Reactor` to provide a fully non-blocking and asynchronous programming experience.
+This approach allows developers to handle large volumes of data and user interactions in a highly efficient and scalable manner, making it the ideal way for building modern distributed systems and microservices.
+
+- Blocking Reactive: still adheres to reactive principles but allows for blocking I/O and synchronous operations. This approach is often used when integrating with legacy code or interacting with blocking API's. Instead of comparing with the Stream API, we can focus on the explicit use of the `.block()` method on reactive functions to achieve blocking behavior.
